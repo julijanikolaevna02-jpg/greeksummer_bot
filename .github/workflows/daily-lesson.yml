@@ -25,9 +25,9 @@ jobs:
       - name: Run the bot
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '459054269' }}
           START_DATE: ${{ vars.START_DATE }}
-          STUDENT_NAME: ${{ vars.STUDENT_NAME }}
+          STUDENT_NAME: ${{ vars.STUDENT_NAME || 'Julija' }}
           ACTION: ${{ inputs.action || 'send' }}
           LESSON: ${{ inputs.lesson }}
         run: |
