@@ -1,0 +1,38 @@
+name: Daily Greek lesson
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 05:00 UTC = 08:00 in Istanbul (GitHub can start a few minutes late)
+  workflow_dispatch:      # lets you press "Run workflow" by hand
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [send, chatid]
+        default: send
+      lesson:
+        description: "Lesson number to send (leave empty for today's lesson)"
+        required: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          START_DATE: ${{ vars.START_DATE }}
+          STUDENT_NAME: ${{ vars.STUDENT_NAME }}
+          ACTION: ${{ inputs.action || 'send' }}
+          LESSON: ${{ inputs.lesson }}
+        run: |
+          if [ "$ACTION" = "chatid" ]; then
+            python bot.py chatid
+          else
+            python bot.py send $LESSON
+          fi

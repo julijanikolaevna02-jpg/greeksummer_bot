@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Daily Greek vocabulary bot for Telegram.
+
+Every run sends one "lesson" to one chat:
+  1. Verb of the day (meaning, present tense, etymology, tip)
+  2. Word of the day (article, plural, etymology, tip)
+  3. Two example sentences about Greece, with hidden translations
+  4. Quiz: pick the right verb ending in a sentence
+  5. Quiz: pick the right article / plural / adjective ending
+  6. Quiz: review a word from a few days ago
+
+No database is needed: the lesson number is the number of days since START_DATE,
+so every day automatically moves on to the next verb and word, and the list
+starts again from the beginning when it runs out.
+
+Usage:
+  python bot.py send            send today's lesson (used by the daily schedule)
+  python bot.py send 5          send lesson number 5 (for testing)
+  python bot.py preview [N]     print a lesson in the terminal, sends nothing
+  python bot.py chatid          show the chat id of whoever wrote to the bot
+
+Settings (environment variables / GitHub secrets):
+  TELEGRAM_BOT_TOKEN   the token from BotFather (keep it secret!)
+  TELEGRAM_CHAT_ID     your chat id (run `python bot.py chatid` to find it)
+  START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-12-01)
+  STUDENT_NAME         name used in the greeting (optional)
+"""
+import datetime as dt
+import html
+import json
+import os
+import random
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+HERE = Path(__file__).resolve().parent
+TZ = ZoneInfo("Europe/Istanbul")
+PRONOUNS = ["εγώ", "εσύ", "αυτός / αυτή / αυτό", "εμείς", "εσείς", "αυτοί / αυτές / αυτά"]
+GENDER_NAME = {"m": "masculine (ο)", "f": "feminine (η)", "n": "neuter (το)", "mf": "masculine or feminine (ο / η)"}
+
+VOCAB = json.loads((HERE / "vocab.json").read_text(encoding="utf-8"))
+VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
+
+
+def e(text):
+    return html.escape(text, quote=False)
+
+
+def cut(text, limit):
+    return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+def lesson_number(today=None):
+    start = dt.date.fromisoformat(os.environ.get("START_DATE") or "2026-12-01")
+    today = today or dt.datetime.now(TZ).date()
+    return max(0, (today - start).days)
+
+
+# ---------- message builders ----------
+
+def verb_card(v, n):
+    name = os.environ.get("STUDENT_NAME", "").strip()
+    hello = f"☀️ <b>Καλημέρα{', ' + e(name) if name else ''}!</b>  Lesson {n + 1}"
+    table = "\n".join(f"{p:<20} {f}" for p, f in zip(PRONOUNS, v["forms"]))
+    return (
+        f"{hello}\n\n"
+        f"🔤 <b>VERB OF THE DAY</b>\n"
+        f"<b>{e(v['lemma'])}</b> — {e(v['english'])}\n"
+        f"<i>{e(v['type'])} · unit {v['unit']}</i>\n\n"
+        f"<pre>{e(table)}</pre>\n"
+        f"📜 <b>Etymology:</b> {e(v['etymology'])}\n\n"
+        f"💡 {e(v['explanation'])}"
+    )
+
+
+def word_title(w):
+    if w["kind"] == "noun":
+        return f"<b>{e(w['singular'])}</b> (plural: {e(w['plural'])}) — {e(w['english'])}"
+    f = w["forms"]
+    return f"<b>{e(f['m'])}, {e(f['f'])}, {e(f['n'])}</b> — {e(w['english'])}"
+
+
+def word_card(w):
+    kind = "NOUN" if w["kind"] == "noun" else "ADJECTIVE"
+    return (
+        f"📖 <b>WORD OF THE DAY</b> · {kind}\n"
+        f"{word_title(w)}\n"
+        f"<i>unit {w['unit']}</i>\n\n"
+        f"📜 <b>Etymology:</b> {e(w['etymology'])}\n\n"
+        f"💡 {e(w['explanation'])}"
+    )
+
+
+def sentences_card(v, w):
+    return (
+        "🇬🇷 <b>IN CONTEXT</b>  (tap the grey text to see the translation)\n\n"
+        f"🔹 {e(v['example']['el'])}\n<tg-spoiler>{e(v['example']['en'])}</tg-spoiler>\n\n"
+        f"🔹 {e(w['example']['el'])}\n<tg-spoiler>{e(w['example']['en'])}</tg-spoiler>"
+    )
+
+
+# ---------- quiz builders: (question, options, correct_index, explanation) ----------
+
+def shuffled(rng, correct, wrong, k=3):
+    wrong = [x for x in dict.fromkeys(wrong) if x != correct]
+    opts = [correct] + rng.sample(wrong, min(k, len(wrong)))
+    rng.shuffle(opts)
+    return opts, opts.index(correct)
+
+
+def verb_quiz(v, rng):
+    q = v["quiz"]
+    opts, idx = shuffled(rng, q["answer"], v["forms"])
+    question = f"✍️ Pick the right form of «{v['lemma']}»:\n\n{q['el']}"
+    expl = f"{PRONOUNS[q['person']]} → {q['answer']}. {q['en']}"
+    return question, opts, idx, expl
+
+
+def word_quiz(w, n, rng):
+    if w["kind"] == "adjective":
+        q = w["quiz"]
+        opts, idx = shuffled(rng, q["answer"], list(w["forms"].values()))
+        question = f"🧩 Pick the right ending of «{w['forms']['m']}»:\n\n{q['el']}"
+        expl = f"The noun is {GENDER_NAME[q['gender']]} → {q['answer']}. {q['en']}"
+        return question, opts, idx, expl
+    bare = w["singular"].split()[-1]
+    if n % 2 == 0:  # gender day
+        opts = ["ο", "η", "το"] + (["ο / η (both)"] if w["gender"] == "mf" else [])
+        correct = {"m": "ο", "f": "η", "n": "το", "mf": "ο / η (both)"}[w["gender"]]
+        question = f"🧩 Masculine, feminine or neuter?\nWhich article goes with «{bare}» ({w['english']})?"
+        expl = f"{w['singular']} is {GENDER_NAME[w['gender']]}. Plural: {w['plural']}."
+        return question, opts, opts.index(correct), expl
+    opts, idx = shuffled(rng, w["plural"], w["wrong_plurals"])
+    question = f"🧩 Singular → plural\nWhat is the plural of «{w['singular']}» ({w['english']})?"
+    expl = f"{w['singular']} → {w['plural']}. {w['explanation']}"
+    return question, opts, idx, expl
+
+
+def review_quiz(n, rng):
+    """Every day: review the verb from 3 days ago or the word from 7 days ago."""
+    if n % 2 == 0 and n >= 3:
+        item, pool, label = VERBS[(n - 3) % len(VERBS)], VERBS, "lemma"
+    elif n >= 7:
+        item, pool, label = WORDS[(n - 7) % len(WORDS)], WORDS, None
+    elif n >= 3:
+        item, pool, label = VERBS[(n - 3) % len(VERBS)], VERBS, "lemma"
+    else:
+        return None
+    shown = item["lemma"] if label else (item["singular"] if item["kind"] == "noun" else item["forms"]["m"])
+    others = [x["english"] for x in pool if x is not item]
+    opts, idx = shuffled(rng, item["english"], others)
+    question = f"🔁 Review: what does «{shown}» mean?"
+    expl = f"{shown} = {item['english']}. {item['example']['el']}"
+    return question, opts, idx, expl
+
+
+def build_lesson(n):
+    rng = random.Random(n)
+    v, w = VERBS[n % len(VERBS)], WORDS[n % len(WORDS)]
+    messages = [verb_card(v, n), word_card(w), sentences_card(v, w)]
+    quizzes = [verb_quiz(v, rng), word_quiz(w, n, rng)]
+    r = review_quiz(n, rng)
+    if r:
+        quizzes.append(r)
+    return messages, quizzes
+
+
+# ---------- Telegram ----------
+
+def api(method, **params):
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    if not token:
+        sys.exit("TELEGRAM_BOT_TOKEN is not set.")
+    data = urllib.parse.urlencode(
+        {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in params.items()}
+    ).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as err:
+        sys.exit(f"Telegram error in {method}: {err.read().decode()}")
+
+
+def send(n):
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not chat:
+        sys.exit("TELEGRAM_CHAT_ID is not set. Run `python bot.py chatid` first.")
+    messages, quizzes = build_lesson(n)
+    for text in messages:
+        api("sendMessage", chat_id=chat, text=text, parse_mode="HTML")
+    for question, opts, idx, expl in quizzes:
+        api("sendPoll", chat_id=chat, question=cut(question, 300),
+            options=[{"text": cut(o, 100)} for o in opts],
+            type="quiz", correct_option_id=idx, explanation=cut(expl, 200))
+    print(f"Sent lesson {n + 1}: {VERBS[n % len(VERBS)]['lemma']} / {WORDS[n % len(WORDS)].get('singular', '')}")
+
+
+def preview(n):
+    import re
+    messages, quizzes = build_lesson(n)
+    for text in messages:
+        print(re.sub(r"</?[a-z-]+>", "", html.unescape(text)), "\n" + "-" * 60)
+    for question, opts, idx, expl in quizzes:
+        print("[QUIZ]", question)
+        for i, o in enumerate(opts):
+            print("   ", "✅" if i == idx else "▫️", o)
+        print("    explanation:", expl, "\n" + "-" * 60)
+
+
+def chatid():
+    res = api("getUpdates")
+    chats = {u["message"]["chat"]["id"]: u["message"]["chat"].get("first_name", "")
+             for u in res.get("result", []) if "message" in u}
+    if not chats:
+        print("No messages found. Open your bot in Telegram, press Start (or send 'hi'), then run this again.")
+    for cid, name in chats.items():
+        print(f"chat id: {cid}   ({name})")
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "send"
+    arg = int(sys.argv[2]) - 1 if len(sys.argv) > 2 else None
+    if cmd == "send":
+        send(arg if arg is not None else lesson_number())
+    elif cmd == "preview":
+        preview(arg if arg is not None else lesson_number())
+    elif cmd == "chatid":
+        chatid()
+    else:
+        sys.exit(__doc__)

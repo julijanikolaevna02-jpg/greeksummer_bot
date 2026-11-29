@@ -1,0 +1,3157 @@
+{
+ "source": "Ταξίδι στην Ελλάδα 1 (A1-A2), units 1-5",
+ "verbs": [
+  {
+   "id": "v01",
+   "unit": 2,
+   "lemma": "είμαι",
+   "type": "irregular / special",
+   "english": "to be",
+   "forms": [
+    "είμαι",
+    "είσαι",
+    "είναι",
+    "είμαστε",
+    "είστε",
+    "είναι"
+   ],
+   "etymology": "From Ancient Greek εἰμί, from the Indo-European root *es- — the same root as Latin 'est' and English 'is'.",
+   "explanation": "The most basic verb, and irregular. Use it for nationality, job, age and feelings: Είμαι από την Τουρκία. Είμαι καλά.",
+   "example": {
+    "el": "Η Ελλάδα είναι μια μικρή χώρα με χιλιάδες νησιά.",
+    "en": "Greece is a small country with thousands of islands."
+   },
+   "quiz": {
+    "el": "Εμείς ___ στην Αθήνα για διακοπές.",
+    "en": "We are in Athens on holiday.",
+    "person": 3,
+    "answer": "είμαστε"
+   }
+  },
+  {
+   "id": "v02",
+   "unit": 2,
+   "lemma": "μένω",
+   "type": "Type A (-ω)",
+   "english": "to live (somewhere), to stay",
+   "forms": [
+    "μένω",
+    "μένεις",
+    "μένει",
+    "μένουμε",
+    "μένετε",
+    "μένουν"
+   ],
+   "etymology": "Ancient μένω 'to remain'. The same Indo-European root *men- gave Latin 'manere' → English 'remain', 'permanent', 'mansion'.",
+   "explanation": "Πού μένεις; = Where do you live? Μένω στην Κυψέλη. Followed by στον / στη(ν) / στο.",
+   "example": {
+    "el": "Πολλοί φοιτητές μένουν στην Κυψέλη, κοντά στο κέντρο της Αθήνας.",
+    "en": "Many students live in Kypseli, near the centre of Athens."
+   },
+   "quiz": {
+    "el": "Η γιαγιά μου ___ σε ένα χωριό στην Κρήτη.",
+    "en": "My grandmother lives in a village in Crete.",
+    "person": 2,
+    "answer": "μένει"
+   }
+  },
+  {
+   "id": "v03",
+   "unit": 2,
+   "lemma": "μαθαίνω",
+   "type": "Type A (-ω)",
+   "english": "to learn",
+   "forms": [
+    "μαθαίνω",
+    "μαθαίνεις",
+    "μαθαίνει",
+    "μαθαίνουμε",
+    "μαθαίνετε",
+    "μαθαίνουν"
+   ],
+   "etymology": "Ancient μανθάνω (past ἔμαθον). Same root as μάθημα 'lesson', μαθητής 'pupil' and μαθηματικά — literally 'things that are learned' → English 'mathematics'.",
+   "explanation": "Μαθαίνω ελληνικά = I am learning Greek. Not the same as διδάσκω (to teach).",
+   "example": {
+    "el": "Πολλοί ξένοι μαθαίνουν ελληνικά στην Αθήνα.",
+    "en": "Many foreigners learn Greek in Athens."
+   },
+   "quiz": {
+    "el": "Εσύ ___ ελληνικά με δάσκαλο ή μόνη σου;",
+    "en": "Are you learning Greek with a teacher or on your own?",
+    "person": 1,
+    "answer": "μαθαίνεις"
+   }
+  },
+  {
+   "id": "v04",
+   "unit": 2,
+   "lemma": "σπουδάζω",
+   "type": "Type A (-ω)",
+   "english": "to study (at university)",
+   "forms": [
+    "σπουδάζω",
+    "σπουδάζεις",
+    "σπουδάζει",
+    "σπουδάζουμε",
+    "σπουδάζετε",
+    "σπουδάζουν"
+   ],
+   "etymology": "From σπουδή 'zeal, serious effort', from Ancient σπεύδω 'to hurry'. To study = to put serious effort into something.",
+   "explanation": "Σπουδάζω = study a subject at university (Σπουδάζω Ιστορία). For homework or reading use διαβάζω.",
+   "example": {
+    "el": "Η Άνε σπουδάζει Αρχαιολογία, γιατί αγαπάει την Ακρόπολη.",
+    "en": "Ane studies Archaeology because she loves the Acropolis."
+   },
+   "quiz": {
+    "el": "Ο Νίκος και η Μαρία ___ Ιστορία στη Θεσσαλονίκη.",
+    "en": "Nikos and Maria study History in Thessaloniki.",
+    "person": 5,
+    "answer": "σπουδάζουν"
+   }
+  },
+  {
+   "id": "v05",
+   "unit": 2,
+   "lemma": "διαβάζω",
+   "type": "Type A (-ω)",
+   "english": "to read; to study (for a lesson)",
+   "forms": [
+    "διαβάζω",
+    "διαβάζεις",
+    "διαβάζει",
+    "διαβάζουμε",
+    "διαβάζετε",
+    "διαβάζουν"
+   ],
+   "etymology": "From Ancient διαβαίνω / διαβιβάζω 'to go across, carry through' (διά 'through' + βαίνω 'go'). Reading = going through a text.",
+   "explanation": "Two meanings: Διαβάζω εφημερίδα (I read a newspaper) and Διαβάζω για τις εξετάσεις (I study for the exams).",
+   "example": {
+    "el": "Κάθε πρωί ο παππούς διαβάζει εφημερίδα στο καφενείο του χωριού.",
+    "en": "Every morning grandpa reads the newspaper at the village café."
+   },
+   "quiz": {
+    "el": "Εμείς ___ για τις εξετάσεις στη βιβλιοθήκη.",
+    "en": "We study for the exams in the library.",
+    "person": 3,
+    "answer": "διαβάζουμε"
+   }
+  },
+  {
+   "id": "v06",
+   "unit": 2,
+   "lemma": "γράφω",
+   "type": "Type A (-ω)",
+   "english": "to write",
+   "forms": [
+    "γράφω",
+    "γράφεις",
+    "γράφει",
+    "γράφουμε",
+    "γράφετε",
+    "γράφουν"
+   ],
+   "etymology": "Ancient γράφω originally meant 'to scratch, carve' (on stone or clay). From it: γράμμα 'letter', γραμματική 'grammar', and English 'graph', '-graphy'.",
+   "explanation": "Γράφω ένα μέιλ / μια άσκηση. The noun is το γράμμα (letter).",
+   "example": {
+    "el": "Οι τουρίστες γράφουν κάρτες από τη Σαντορίνη.",
+    "en": "The tourists write postcards from Santorini."
+   },
+   "quiz": {
+    "el": "Εσείς ___ στα ελληνικά ή στα αγγλικά;",
+    "en": "Do you write in Greek or in English?",
+    "person": 4,
+    "answer": "γράφετε"
+   }
+  },
+  {
+   "id": "v07",
+   "unit": 2,
+   "lemma": "ξέρω",
+   "type": "Type A (-ω)",
+   "english": "to know",
+   "forms": [
+    "ξέρω",
+    "ξέρεις",
+    "ξέρει",
+    "ξέρουμε",
+    "ξέρετε",
+    "ξέρουν"
+   ],
+   "etymology": "From Ancient ἐξεύρηκα 'I have found out', from ἐξευρίσκω (ἐκ + εὑρίσκω 'find', as in Archimedes' 'Eureka!'). 'I have found it out' → 'I know'.",
+   "explanation": "Ξέρω = know a fact or a skill: Ξέρεις αγγλικά; Δεν ξέρω.",
+   "example": {
+    "el": "Ξέρεις πού είναι η Πλάκα; Είναι κάτω από την Ακρόπολη.",
+    "en": "Do you know where Plaka is? It is below the Acropolis."
+   },
+   "quiz": {
+    "el": "Οι Έλληνες ___ πολλά τραγούδια για τη θάλασσα.",
+    "en": "Greeks know many songs about the sea.",
+    "person": 5,
+    "answer": "ξέρουν"
+   }
+  },
+  {
+   "id": "v08",
+   "unit": 2,
+   "lemma": "έχω",
+   "type": "Type A (-ω)",
+   "english": "to have",
+   "forms": [
+    "έχω",
+    "έχεις",
+    "έχει",
+    "έχουμε",
+    "έχετε",
+    "έχουν"
+   ],
+   "etymology": "Ancient ἔχω 'to have, to hold', from the Indo-European root *segh- 'hold'. Related to σχήμα 'shape' (the way something holds itself).",
+   "explanation": "Also in everyday phrases: Έχω μάθημα (I have class), Έχει ήλιο (it is sunny).",
+   "example": {
+    "el": "Η Ελλάδα έχει πάνω από έξι χιλιάδες νησιά.",
+    "en": "Greece has more than six thousand islands."
+   },
+   "quiz": {
+    "el": "Η Σαντορίνη ___ υπέροχα ηλιοβασιλέματα.",
+    "en": "Santorini has wonderful sunsets.",
+    "person": 2,
+    "answer": "έχει"
+   }
+  },
+  {
+   "id": "v09",
+   "unit": 2,
+   "lemma": "θέλω",
+   "type": "Type A (-ω)",
+   "english": "to want",
+   "forms": [
+    "θέλω",
+    "θέλεις",
+    "θέλει",
+    "θέλουμε",
+    "θέλετε",
+    "θέλουν"
+   ],
+   "etymology": "Ancient ἐθέλω / θέλω 'to be willing'. From it: θέλημα 'will' and θέληση 'willpower'.",
+   "explanation": "Θέλω + noun: Θέλω έναν καφέ. Very useful in cafés and shops.",
+   "example": {
+    "el": "Θέλω έναν φρέντο εσπρέσο, παρακαλώ!",
+    "en": "I want a freddo espresso, please!"
+   },
+   "quiz": {
+    "el": "Τα παιδιά ___ παγωτό στην παραλία.",
+    "en": "The children want ice cream at the beach.",
+    "person": 5,
+    "answer": "θέλουν"
+   }
+  },
+  {
+   "id": "v10",
+   "unit": 2,
+   "lemma": "κάνω",
+   "type": "Type A (-ω)",
+   "english": "to do, to make",
+   "forms": [
+    "κάνω",
+    "κάνεις",
+    "κάνει",
+    "κάνουμε",
+    "κάνετε",
+    "κάνουν"
+   ],
+   "etymology": "From Medieval κάμνω, from Ancient κάμνω 'to work hard, to toil'.",
+   "explanation": "Τι κάνεις; = How are you? Also weather: Κάνει κρύο / ζέστη (It is cold / hot).",
+   "example": {
+    "el": "Τον Αύγουστο στην Αθήνα κάνει πολλή ζέστη.",
+    "en": "In August it is very hot in Athens."
+   },
+   "quiz": {
+    "el": "Τι ___ εσείς το Σαββατοκύριακο;",
+    "en": "What do you do at the weekend?",
+    "person": 4,
+    "answer": "κάνετε"
+   }
+  },
+  {
+   "id": "v11",
+   "unit": 2,
+   "lemma": "δουλεύω",
+   "type": "Type A (-ω)",
+   "english": "to work",
+   "forms": [
+    "δουλεύω",
+    "δουλεύεις",
+    "δουλεύει",
+    "δουλεύουμε",
+    "δουλεύετε",
+    "δουλεύουν"
+   ],
+   "etymology": "From δούλος 'slave'. Δουλεύω originally meant 'to serve as a slave'; today it simply means 'to work'. Η δουλειά = job, work.",
+   "explanation": "Δουλεύω σε / στο + place: Δουλεύω στην τράπεζα.",
+   "example": {
+    "el": "Ο Γιάννης δουλεύει σε μια ταβέρνα στη Νάξο κάθε καλοκαίρι.",
+    "en": "Giannis works in a taverna on Naxos every summer."
+   },
+   "quiz": {
+    "el": "Εγώ ___ σε ένα ξενοδοχείο στη Ρόδο.",
+    "en": "I work in a hotel in Rhodes.",
+    "person": 0,
+    "answer": "δουλεύω"
+   }
+  },
+  {
+   "id": "v12",
+   "unit": 2,
+   "lemma": "λέγομαι",
+   "type": "irregular / special",
+   "english": "to be called (my name is)",
+   "forms": [
+    "λέγομαι",
+    "λέγεσαι",
+    "λέγεται",
+    "λεγόμαστε",
+    "λέγεστε",
+    "λέγονται"
+   ],
+   "etymology": "Passive of λέω / λέγω 'say' (Ancient λέγω 'to say, to gather'). Same root as λόγος, λέξη 'word' and English 'lexicon', 'logic'.",
+   "explanation": "Πώς λέγεσαι; = What is your name? Same as Πώς σε λένε; Ends in -ομαι, so it has passive endings.",
+   "example": {
+    "el": "Η πρωτεύουσα της Κρήτης λέγεται Ηράκλειο.",
+    "en": "The capital of Crete is called Heraklion."
+   },
+   "quiz": {
+    "el": "Πώς ___ το χωριό με τα άσπρα σπίτια στη Σαντορίνη;",
+    "en": "What is the village with the white houses on Santorini called?",
+    "person": 2,
+    "answer": "λέγεται"
+   }
+  },
+  {
+   "id": "v13",
+   "unit": 2,
+   "lemma": "πηγαίνω",
+   "type": "Type A (-ω)",
+   "english": "to go",
+   "forms": [
+    "πηγαίνω",
+    "πηγαίνεις",
+    "πηγαίνει",
+    "πηγαίνουμε",
+    "πηγαίνετε",
+    "πηγαίνουν"
+   ],
+   "etymology": "From Ancient ὑπάγω 'to go away, to withdraw' (ὑπό + ἄγω 'lead'), which became πηγαίνω in Medieval Greek.",
+   "explanation": "Πηγαίνω has a short everyday form: πάω. Both mean the same. Πηγαίνω στη δουλειά / για καφέ.",
+   "example": {
+    "el": "Κάθε Κυριακή πηγαίνουμε στην παραλία.",
+    "en": "Every Sunday we go to the beach."
+   },
+   "quiz": {
+    "el": "Το καλοκαίρι οι Αθηναίοι ___ στα νησιά.",
+    "en": "In summer Athenians go to the islands.",
+    "person": 5,
+    "answer": "πηγαίνουν"
+   }
+  },
+  {
+   "id": "v14",
+   "unit": 2,
+   "lemma": "διδάσκω",
+   "type": "Type A (-ω)",
+   "english": "to teach",
+   "forms": [
+    "διδάσκω",
+    "διδάσκεις",
+    "διδάσκει",
+    "διδάσκουμε",
+    "διδάσκετε",
+    "διδάσκουν"
+   ],
+   "etymology": "Ancient διδάσκω. From the same root: δάσκαλος 'teacher', διδακτορικό 'PhD', and English 'didactic'.",
+   "explanation": "The opposite of μαθαίνω: ο δάσκαλος διδάσκει, ο μαθητής μαθαίνει.",
+   "example": {
+    "el": "Η Γκαέλ διδάσκει ελληνικά σε ένα σχολείο στη Θεσσαλονίκη.",
+    "en": "Gaëlle teaches Greek at a school in Thessaloniki."
+   },
+   "quiz": {
+    "el": "Εσύ ___ αγγλικά στην Αθήνα;",
+    "en": "Do you teach English in Athens?",
+    "person": 1,
+    "answer": "διδάσκεις"
+   }
+  },
+  {
+   "id": "v15",
+   "unit": 2,
+   "lemma": "πιστεύω",
+   "type": "Type A (-ω)",
+   "english": "to believe",
+   "forms": [
+    "πιστεύω",
+    "πιστεύεις",
+    "πιστεύει",
+    "πιστεύουμε",
+    "πιστεύετε",
+    "πιστεύουν"
+   ],
+   "etymology": "Ancient πιστεύω, from πίστη (πίστις) 'trust, faith'.",
+   "explanation": "Δεν το πιστεύω! = I can't believe it! Πιστεύω ότι… = I think that…",
+   "example": {
+    "el": "Δεν το πιστεύω! Κι εγώ μένω στην Κυψέλη!",
+    "en": "I can't believe it! I live in Kypseli too!"
+   },
+   "quiz": {
+    "el": "Εσύ ___ ότι ο Δίας μένει στον Όλυμπο;",
+    "en": "Do you believe that Zeus lives on Olympus?",
+    "person": 1,
+    "answer": "πιστεύεις"
+   }
+  },
+  {
+   "id": "v16",
+   "unit": 2,
+   "lemma": "αρχίζω",
+   "type": "Type A (-ω)",
+   "english": "to begin, to start",
+   "forms": [
+    "αρχίζω",
+    "αρχίζεις",
+    "αρχίζει",
+    "αρχίζουμε",
+    "αρχίζετε",
+    "αρχίζουν"
+   ],
+   "etymology": "From Ancient ἄρχω 'to begin, to rule' and αρχή 'beginning'. Same root in English 'archaeology', 'archive', 'monarchy'.",
+   "explanation": "Καλή αρχή! = Good start! (said at the start of something new). Αρχίζει η ταινία = the film starts.",
+   "example": {
+    "el": "Σε λίγο αρχίζει η ταινία στο θερινό σινεμά.",
+    "en": "The film at the open-air cinema starts soon."
+   },
+   "quiz": {
+    "el": "Τα μαθήματα στο πανεπιστήμιο ___ τον Οκτώβριο.",
+    "en": "Lessons at the university start in October.",
+    "person": 5,
+    "answer": "αρχίζουν"
+   }
+  },
+  {
+   "id": "v17",
+   "unit": 3,
+   "lemma": "μιλάω",
+   "type": "Type B1 (-άω)",
+   "english": "to speak",
+   "forms": [
+    "μιλάω",
+    "μιλάς",
+    "μιλάει",
+    "μιλάμε",
+    "μιλάτε",
+    "μιλάνε"
+   ],
+   "etymology": "From Ancient ὁμιλέω 'to be in company, to converse', from ὅμιλος 'crowd, gathering'. Related to English 'homily' (a talk).",
+   "explanation": "Μιλάω ελληνικά / με τον φίλο μου. Type B1 verb: -άω, -άς, -άει, -άμε, -άτε, -άνε.",
+   "example": {
+    "el": "Στα νησιά πολλοί σερβιτόροι μιλάνε αγγλικά, αλλά εγώ μιλάω ελληνικά!",
+    "en": "On the islands many waiters speak English, but I speak Greek!"
+   },
+   "quiz": {
+    "el": "Εσείς ___ ελληνικά; – Ναι, λίγο!",
+    "en": "Do you speak Greek? – Yes, a little!",
+    "person": 4,
+    "answer": "μιλάτε"
+   }
+  },
+  {
+   "id": "v18",
+   "unit": 3,
+   "lemma": "καταλαβαίνω",
+   "type": "Type A (-ω)",
+   "english": "to understand",
+   "forms": [
+    "καταλαβαίνω",
+    "καταλαβαίνεις",
+    "καταλαβαίνει",
+    "καταλαβαίνουμε",
+    "καταλαβαίνετε",
+    "καταλαβαίνουν"
+   ],
+   "etymology": "From Ancient καταλαμβάνω 'to seize, to grasp' (κατά + λαμβάνω 'take'). To understand = to grasp an idea.",
+   "explanation": "Δεν καταλαβαίνω = I don't understand. Very useful in class!",
+   "example": {
+    "el": "Καταλαβαίνω τα ελληνικά, όταν ο σερβιτόρος μιλάει αργά.",
+    "en": "I understand Greek when the waiter speaks slowly."
+   },
+   "quiz": {
+    "el": "Οι τουρίστες δεν ___ τα ελληνικά γράμματα στις ταμπέλες.",
+    "en": "The tourists don't understand the Greek letters on the signs.",
+    "person": 5,
+    "answer": "καταλαβαίνουν"
+   }
+  },
+  {
+   "id": "v19",
+   "unit": 3,
+   "lemma": "βοηθάω",
+   "type": "Type B1 (-άω)",
+   "english": "to help",
+   "forms": [
+    "βοηθάω",
+    "βοηθάς",
+    "βοηθάει",
+    "βοηθάμε",
+    "βοηθάτε",
+    "βοηθάνε"
+   ],
+   "etymology": "Ancient βοηθέω, from βοή 'a shout' + θέω 'to run': to run when someone shouts for help.",
+   "explanation": "Με βοηθάει = he/she helps me. Βοήθεια! = Help!",
+   "example": {
+    "el": "Η Ελληνίδα φίλη μου με βοηθάει πολύ με τα ελληνικά.",
+    "en": "My Greek friend helps me a lot with Greek."
+   },
+   "quiz": {
+    "el": "Εμείς ___ τη γιαγιά να μαζέψει τις ελιές.",
+    "en": "We help grandma pick the olives.",
+    "person": 3,
+    "answer": "βοηθάμε"
+   }
+  },
+  {
+   "id": "v20",
+   "unit": 3,
+   "lemma": "μελετάω",
+   "type": "Type B1 (-άω)",
+   "english": "to study (carefully), to research",
+   "forms": [
+    "μελετάω",
+    "μελετάς",
+    "μελετάει",
+    "μελετάμε",
+    "μελετάτε",
+    "μελετάνε"
+   ],
+   "etymology": "Ancient μελετάω 'to take care of, to practise', from μέλει 'it is a concern to me'. Η μελέτη = study, research.",
+   "explanation": "Μελετάω is more serious than διαβάζω: Μελετάω στη βιβλιοθήκη.",
+   "example": {
+    "el": "Οι φοιτητές μελετάνε στη βιβλιοθήκη της Φιλοσοφικής Σχολής.",
+    "en": "The students study in the library of the School of Philosophy."
+   },
+   "quiz": {
+    "el": "Εγώ ___ τα ρήματα κάθε πρωί!",
+    "en": "I study the verbs every morning!",
+    "person": 0,
+    "answer": "μελετάω"
+   }
+  },
+  {
+   "id": "v21",
+   "unit": 3,
+   "lemma": "αγαπάω",
+   "type": "Type B1 (-άω)",
+   "english": "to love",
+   "forms": [
+    "αγαπάω",
+    "αγαπάς",
+    "αγαπάει",
+    "αγαπάμε",
+    "αγαπάτε",
+    "αγαπάνε"
+   ],
+   "etymology": "Ancient ἀγαπάω 'to love, to be fond of'. Η αγάπη = love, the 'agape' of early Christian writings.",
+   "explanation": "Σ' αγαπώ = I love you (short form αγαπώ). Αγάπη μου = my love.",
+   "example": {
+    "el": "Οι Έλληνες αγαπάνε τη θάλασσα και το καλό φαγητό.",
+    "en": "Greeks love the sea and good food."
+   },
+   "quiz": {
+    "el": "Εσύ ___ τη μουσική του Χατζιδάκι;",
+    "en": "Do you love the music of Hadjidakis?",
+    "person": 1,
+    "answer": "αγαπάς"
+   }
+  },
+  {
+   "id": "v22",
+   "unit": 3,
+   "lemma": "ρωτάω",
+   "type": "Type B1 (-άω)",
+   "english": "to ask",
+   "forms": [
+    "ρωτάω",
+    "ρωτάς",
+    "ρωτάει",
+    "ρωτάμε",
+    "ρωτάτε",
+    "ρωτάνε"
+   ],
+   "etymology": "From Ancient ἐρωτάω 'to ask, to question'. Η ερώτηση = question.",
+   "explanation": "Ρωτάω + person: Ρωτάω τον δάσκαλο. Opposite: απαντάω.",
+   "example": {
+    "el": "Στον Πειραιά ρωτάω πού είναι το πλοίο για την Αίγινα.",
+    "en": "In Piraeus I ask where the boat to Aegina is."
+   },
+   "quiz": {
+    "el": "Οι τουρίστες ___ πού είναι το Μουσείο της Ακρόπολης.",
+    "en": "The tourists ask where the Acropolis Museum is.",
+    "person": 5,
+    "answer": "ρωτάνε"
+   }
+  },
+  {
+   "id": "v23",
+   "unit": 3,
+   "lemma": "απαντάω",
+   "type": "Type B1 (-άω)",
+   "english": "to answer",
+   "forms": [
+    "απαντάω",
+    "απαντάς",
+    "απαντάει",
+    "απαντάμε",
+    "απαντάτε",
+    "απαντάνε"
+   ],
+   "etymology": "Ancient ἀπαντάω 'to meet face to face' (ἀπό + ἀντάω 'meet'). Meeting someone's words → answering. Η απάντηση = answer.",
+   "explanation": "Απαντάω στην ερώτηση / στο μέιλ.",
+   "example": {
+    "el": "Ο ψαράς απαντάει: «Το πλοίο φεύγει στις δέκα».",
+    "en": "The fisherman answers: 'The boat leaves at ten.'"
+   },
+   "quiz": {
+    "el": "Εμείς ___ στις ερωτήσεις του δασκάλου στα ελληνικά.",
+    "en": "We answer the teacher's questions in Greek.",
+    "person": 3,
+    "answer": "απαντάμε"
+   }
+  },
+  {
+   "id": "v24",
+   "unit": 3,
+   "lemma": "γελάω",
+   "type": "Type B1 (-άω)",
+   "english": "to laugh",
+   "forms": [
+    "γελάω",
+    "γελάς",
+    "γελάει",
+    "γελάμε",
+    "γελάτε",
+    "γελάνε"
+   ],
+   "etymology": "Ancient γελάω. Το γέλιο = laughter. Science of laughter in English is 'gelotology'.",
+   "explanation": "Γελάω με κάτι = I laugh at something.",
+   "example": {
+    "el": "Στο τραπέζι η ελληνική οικογένεια μιλάει δυνατά και γελάει πολύ.",
+    "en": "At the table the Greek family talks loudly and laughs a lot."
+   },
+   "quiz": {
+    "el": "Τα παιδιά ___ στην πλατεία του χωριού.",
+    "en": "The children laugh in the village square.",
+    "person": 5,
+    "answer": "γελάνε"
+   }
+  },
+  {
+   "id": "v25",
+   "unit": 3,
+   "lemma": "περπατάω",
+   "type": "Type B1 (-άω)",
+   "english": "to walk",
+   "forms": [
+    "περπατάω",
+    "περπατάς",
+    "περπατάει",
+    "περπατάμε",
+    "περπατάτε",
+    "περπατάνε"
+   ],
+   "etymology": "Ancient περιπατέω 'to walk around' (περί 'around' + πατέω 'step'). Aristotle's students were called 'Peripatetics' because they discussed philosophy while walking.",
+   "explanation": "Πάω με τα πόδια = I go on foot. Περπατάω στην παραλία.",
+   "example": {
+    "el": "Κάθε απόγευμα περπατάμε στην Πλάκα, κάτω από την Ακρόπολη.",
+    "en": "Every afternoon we walk in Plaka, below the Acropolis."
+   },
+   "quiz": {
+    "el": "Εσύ ___ στην παραλία κάθε πρωί;",
+    "en": "Do you walk on the beach every morning?",
+    "person": 1,
+    "answer": "περπατάς"
+   }
+  },
+  {
+   "id": "v26",
+   "unit": 3,
+   "lemma": "περνάω",
+   "type": "Type B1 (-άω)",
+   "english": "to pass; to have (a good time)",
+   "forms": [
+    "περνάω",
+    "περνάς",
+    "περνάει",
+    "περνάμε",
+    "περνάτε",
+    "περνάνε"
+   ],
+   "etymology": "Ancient περάω 'to go across', from πέρα 'beyond, across'.",
+   "explanation": "Περνάω καλά = I'm having a good time. Το λεωφορείο περνάει από εδώ = the bus passes here.",
+   "example": {
+    "el": "Στη Μύκονο περνάμε πολύ καλά!",
+    "en": "We are having a great time on Mykonos!"
+   },
+   "quiz": {
+    "el": "Πώς ___ στις διακοπές σας; – Τέλεια!",
+    "en": "How are you enjoying your holiday? – Perfectly!",
+    "person": 4,
+    "answer": "περνάτε"
+   }
+  },
+  {
+   "id": "v27",
+   "unit": 3,
+   "lemma": "συναντάω",
+   "type": "Type B1 (-άω)",
+   "english": "to meet",
+   "forms": [
+    "συναντάω",
+    "συναντάς",
+    "συναντάει",
+    "συναντάμε",
+    "συναντάτε",
+    "συναντάνε"
+   ],
+   "etymology": "Συν 'together' + ἀντάω 'to meet face to face'. Η συνάντηση = meeting.",
+   "explanation": "Συναντάω τους φίλους μου στο Σύνταγμα.",
+   "example": {
+    "el": "Οι Αθηναίοι συναντάνε τους φίλους τους στο Σύνταγμα.",
+    "en": "Athenians meet their friends at Syntagma Square."
+   },
+   "quiz": {
+    "el": "Η Άνε και ο Φλαβιάν ___ τους φίλους τους στο Γκάζι.",
+    "en": "Ane and Flavian meet their friends in Gazi.",
+    "person": 5,
+    "answer": "συναντάνε"
+   }
+  },
+  {
+   "id": "v28",
+   "unit": 3,
+   "lemma": "τραγουδάω",
+   "type": "Type B1 (-άω)",
+   "english": "to sing",
+   "forms": [
+    "τραγουδάω",
+    "τραγουδάς",
+    "τραγουδάει",
+    "τραγουδάμε",
+    "τραγουδάτε",
+    "τραγουδάνε"
+   ],
+   "etymology": "From τραγούδι 'song', from Ancient τραγῳδία 'tragedy' — literally 'goat-song' (τράγος 'goat' + ᾠδή 'song').",
+   "explanation": "Ο τραγουδιστής / η τραγουδίστρια = singer.",
+   "example": {
+    "el": "Στο πανηγύρι του χωριού όλοι τραγουδάνε και χορεύουν.",
+    "en": "At the village festival everyone sings and dances."
+   },
+   "quiz": {
+    "el": "Ποιος ___ απόψε στη συναυλία στην Τεχνόπολη;",
+    "en": "Who is singing tonight at the concert in Technopolis?",
+    "person": 2,
+    "answer": "τραγουδάει"
+   }
+  },
+  {
+   "id": "v29",
+   "unit": 3,
+   "lemma": "χαιρετάω",
+   "type": "Type B1 (-άω)",
+   "english": "to greet, to say hello",
+   "forms": [
+    "χαιρετάω",
+    "χαιρετάς",
+    "χαιρετάει",
+    "χαιρετάμε",
+    "χαιρετάτε",
+    "χαιρετάνε"
+   ],
+   "etymology": "From χαίρε 'rejoice!', the ancient Greek greeting (from χαίρω 'to be glad'). Today we still say Χαίρετε! and Χαίρω πολύ.",
+   "explanation": "Χαιρετάω τον γείτονα = I say hello to the neighbour.",
+   "example": {
+    "el": "Στο χωριό όλοι χαιρετάνε τους ξένους: «Γεια σας!»",
+    "en": "In the village everyone greets strangers: 'Hello!'"
+   },
+   "quiz": {
+    "el": "Εγώ ___ τον γείτονά μου κάθε πρωί.",
+    "en": "I greet my neighbour every morning.",
+    "person": 0,
+    "answer": "χαιρετάω"
+   }
+  },
+  {
+   "id": "v30",
+   "unit": 3,
+   "lemma": "διψάω",
+   "type": "Type B1 (-άω)",
+   "english": "to be thirsty",
+   "forms": [
+    "διψάω",
+    "διψάς",
+    "διψάει",
+    "διψάμε",
+    "διψάτε",
+    "διψάνε"
+   ],
+   "etymology": "Ancient διψάω, from δίψα 'thirst'.",
+   "explanation": "Διψάω = I'm thirsty (one verb in Greek, 'be + adjective' in English).",
+   "example": {
+    "el": "Τον Ιούλιο στην Ακρόπολη διψάμε πολύ.",
+    "en": "In July at the Acropolis we get very thirsty."
+   },
+   "quiz": {
+    "el": "Ο Νίκος ___. Θέλει ένα κρύο νερό.",
+    "en": "Nikos is thirsty. He wants a cold water.",
+    "person": 2,
+    "answer": "διψάει"
+   }
+  },
+  {
+   "id": "v31",
+   "unit": 3,
+   "lemma": "πεινάω",
+   "type": "Type B1 (-άω)",
+   "english": "to be hungry",
+   "forms": [
+    "πεινάω",
+    "πεινάς",
+    "πεινάει",
+    "πεινάμε",
+    "πεινάτε",
+    "πεινάνε"
+   ],
+   "etymology": "Ancient πεινάω, from πείνα 'hunger'.",
+   "explanation": "Πεινάω! = I'm hungry! Again one verb in Greek.",
+   "example": {
+    "el": "Πεινάω! Πάμε για σουβλάκια στο Μοναστηράκι;",
+    "en": "I'm hungry! Shall we go for souvlaki in Monastiraki?"
+   },
+   "quiz": {
+    "el": "Εσείς ___; Ο μουσακάς είναι έτοιμος!",
+    "en": "Are you hungry? The moussaka is ready!",
+    "person": 4,
+    "answer": "πεινάτε"
+   }
+  },
+  {
+   "id": "v32",
+   "unit": 3,
+   "lemma": "πονάω",
+   "type": "Type B1 (-άω)",
+   "english": "to hurt, to ache",
+   "forms": [
+    "πονάω",
+    "πονάς",
+    "πονάει",
+    "πονάμε",
+    "πονάτε",
+    "πονάνε"
+   ],
+   "etymology": "Ancient πονέω 'to toil, to suffer', from πόνος 'pain, hard work'.",
+   "explanation": "The body part is the subject: Το κεφάλι μου πονάει = My head hurts.",
+   "example": {
+    "el": "Μετά τα σκαλοπάτια της Σαντορίνης τα πόδια μου πονάνε.",
+    "en": "After the steps of Santorini my legs hurt."
+   },
+   "quiz": {
+    "el": "Το κεφάλι μου ___ από τον ήλιο.",
+    "en": "My head hurts from the sun.",
+    "person": 2,
+    "answer": "πονάει"
+   }
+  },
+  {
+   "id": "v33",
+   "unit": 3,
+   "lemma": "σταματάω",
+   "type": "Type B1 (-άω)",
+   "english": "to stop",
+   "forms": [
+    "σταματάω",
+    "σταματάς",
+    "σταματάει",
+    "σταματάμε",
+    "σταματάτε",
+    "σταματάνε"
+   ],
+   "etymology": "Medieval σταματώ, built on the ancient root στα- of ἵστημι 'to stand'. Η στάση = (bus) stop.",
+   "explanation": "Το λεωφορείο σταματάει εδώ. Σταμάτα! = Stop!",
+   "example": {
+    "el": "Το λεωφορείο 250 σταματάει στη Φιλοσοφική.",
+    "en": "Bus 250 stops at the School of Philosophy."
+   },
+   "quiz": {
+    "el": "Τα μαθήματα ___ το καλοκαίρι.",
+    "en": "The lessons stop in the summer.",
+    "person": 5,
+    "answer": "σταματάνε"
+   }
+  },
+  {
+   "id": "v34",
+   "unit": 3,
+   "lemma": "φοράω",
+   "type": "Type B1 (-άω)",
+   "english": "to wear",
+   "forms": [
+    "φοράω",
+    "φοράς",
+    "φοράει",
+    "φοράμε",
+    "φοράτε",
+    "φοράνε"
+   ],
+   "etymology": "Ancient φορέω 'to carry around, to wear', from φέρω 'to carry' (English 'metaphor', 'amphora').",
+   "explanation": "Φοράω μπλούζα / καπέλο / γυαλιά.",
+   "example": {
+    "el": "Το καλοκαίρι στα νησιά φοράμε καπέλο και σανδάλια.",
+    "en": "In summer on the islands we wear a hat and sandals."
+   },
+   "quiz": {
+    "el": "Εσύ ___ ζακέτα; Κάνει κρύο στο πλοίο.",
+    "en": "Are you wearing a cardigan? It's cold on the boat.",
+    "person": 1,
+    "answer": "φοράς"
+   }
+  },
+  {
+   "id": "v35",
+   "unit": 3,
+   "lemma": "βγάζω",
+   "type": "Type A (-ω)",
+   "english": "to take out; to take (photos)",
+   "forms": [
+    "βγάζω",
+    "βγάζεις",
+    "βγάζει",
+    "βγάζουμε",
+    "βγάζετε",
+    "βγάζουν"
+   ],
+   "etymology": "From Ancient ἐκβιβάζω 'to make (someone) go out' (ἐκ 'out'). Βγάζω φωτογραφίες = I take photos.",
+   "explanation": "Βγάζω τη φοιτητική μου κάρτα = I take out my student card.",
+   "example": {
+    "el": "Βγάζω πολλές φωτογραφίες στο Ναύπλιο.",
+    "en": "I take lots of photos in Nafplio."
+   },
+   "quiz": {
+    "el": "Οι τουρίστες ___ φωτογραφίες στην Οία.",
+    "en": "The tourists take photos in Oia.",
+    "person": 5,
+    "answer": "βγάζουν"
+   }
+  },
+  {
+   "id": "v36",
+   "unit": 4,
+   "lemma": "ανοίγω",
+   "type": "Type A (-ω)",
+   "english": "to open",
+   "forms": [
+    "ανοίγω",
+    "ανοίγεις",
+    "ανοίγει",
+    "ανοίγουμε",
+    "ανοίγετε",
+    "ανοίγουν"
+   ],
+   "etymology": "Ancient ἀνοίγω (ἀνά 'up' + οἴγω 'open'). Η άνοιξη (spring) comes from the same verb — the season when nature opens.",
+   "explanation": "Ανοίγω την πόρτα. Τα μαγαζιά ανοίγουν στις 9.",
+   "example": {
+    "el": "Τα σχολεία στην Ελλάδα ανοίγουν τον Σεπτέμβριο.",
+    "en": "Schools in Greece open in September."
+   },
+   "quiz": {
+    "el": "Το μουσείο ___ στις εννιά το πρωί.",
+    "en": "The museum opens at nine in the morning.",
+    "person": 2,
+    "answer": "ανοίγει"
+   }
+  },
+  {
+   "id": "v37",
+   "unit": 4,
+   "lemma": "μαγειρεύω",
+   "type": "Type A (-ω)",
+   "english": "to cook",
+   "forms": [
+    "μαγειρεύω",
+    "μαγειρεύεις",
+    "μαγειρεύει",
+    "μαγειρεύουμε",
+    "μαγειρεύετε",
+    "μαγειρεύουν"
+   ],
+   "etymology": "From μάγειρας 'cook', Ancient μάγειρος — originally the person who prepared the sacrifice and the meal.",
+   "explanation": "Ο μάγειρας μαγειρεύει. Το μαγειρείο = (school) kitchen.",
+   "example": {
+    "el": "Η μαμά μου μαγειρεύει γεμιστά κάθε Κυριακή.",
+    "en": "My mum cooks stuffed vegetables every Sunday."
+   },
+   "quiz": {
+    "el": "Τι ___ εσύ απόψε; – Φασολάδα!",
+    "en": "What are you cooking tonight? – Bean soup!",
+    "person": 1,
+    "answer": "μαγειρεύεις"
+   }
+  },
+  {
+   "id": "v38",
+   "unit": 4,
+   "lemma": "φωτογραφίζω",
+   "type": "Type A (-ω)",
+   "english": "to photograph",
+   "forms": [
+    "φωτογραφίζω",
+    "φωτογραφίζεις",
+    "φωτογραφίζει",
+    "φωτογραφίζουμε",
+    "φωτογραφίζετε",
+    "φωτογραφίζουν"
+   ],
+   "etymology": "Φως (φωτ-) 'light' + γράφω 'write' = 'to write with light'. English 'photograph' was built from these Greek words.",
+   "explanation": "Ο / η φωτογράφος φωτογραφίζει. Also: βγάζω φωτογραφίες.",
+   "example": {
+    "el": "Η φωτογράφος φωτογραφίζει τα Μετέωρα στο ηλιοβασίλεμα.",
+    "en": "The photographer photographs Meteora at sunset."
+   },
+   "quiz": {
+    "el": "Εμείς ___ τα άσπρα σπίτια της Μυκόνου.",
+    "en": "We photograph the white houses of Mykonos.",
+    "person": 3,
+    "answer": "φωτογραφίζουμε"
+   }
+  },
+  {
+   "id": "v39",
+   "unit": 4,
+   "lemma": "κουρεύω",
+   "type": "Type A (-ω)",
+   "english": "to cut (someone's) hair",
+   "forms": [
+    "κουρεύω",
+    "κουρεύεις",
+    "κουρεύει",
+    "κουρεύουμε",
+    "κουρεύετε",
+    "κουρεύουν"
+   ],
+   "etymology": "From κουρά 'shearing', from Ancient κείρω 'to shear'. Ο κουρέας = barber.",
+   "explanation": "Η κομμώτρια κουρεύει. Κουρεύομαι = I get a haircut.",
+   "example": {
+    "el": "Ο κουρέας του χωριού κουρεύει όλους τους ψαράδες.",
+    "en": "The village barber cuts all the fishermen's hair."
+   },
+   "quiz": {
+    "el": "Η κομμώτρια ___ τα μαλλιά μου κάθε μήνα.",
+    "en": "The hairdresser cuts my hair every month.",
+    "person": 2,
+    "answer": "κουρεύει"
+   }
+  },
+  {
+   "id": "v40",
+   "unit": 4,
+   "lemma": "σερβίρω",
+   "type": "Type A (-ω)",
+   "english": "to serve (food or drinks)",
+   "forms": [
+    "σερβίρω",
+    "σερβίρεις",
+    "σερβίρει",
+    "σερβίρουμε",
+    "σερβίρετε",
+    "σερβίρουν"
+   ],
+   "etymology": "A loanword from Italian 'servire' (Latin 'servire'). Ο σερβιτόρος = waiter comes from the same word.",
+   "explanation": "Ο σερβιτόρος σερβίρει. Type A endings, like γράφω.",
+   "example": {
+    "el": "Ο σερβιτόρος σερβίρει χωριάτικη σαλάτα και τζατζίκι.",
+    "en": "The waiter serves Greek salad and tzatziki."
+   },
+   "quiz": {
+    "el": "Οι σερβιτόροι ___ ούζο με μεζέδες.",
+    "en": "The waiters serve ouzo with meze.",
+    "person": 5,
+    "answer": "σερβίρουν"
+   }
+  },
+  {
+   "id": "v41",
+   "unit": 4,
+   "lemma": "παίζω",
+   "type": "Type A (-ω)",
+   "english": "to play",
+   "forms": [
+    "παίζω",
+    "παίζεις",
+    "παίζει",
+    "παίζουμε",
+    "παίζετε",
+    "παίζουν"
+   ],
+   "etymology": "Ancient παίζω, from παις (παιδ-) 'child' — literally 'to act like a child'. Το παιδί comes from the same word.",
+   "explanation": "Παίζω μπάσκετ / κιθάρα. Παίζει στο θέατρο = he/she acts in the theatre.",
+   "example": {
+    "el": "Το Σάββατο παίζουμε μπάσκετ με τους φίλους μας.",
+    "en": "On Saturday we play basketball with our friends."
+   },
+   "quiz": {
+    "el": "Ο Ολυμπιακός ___ απόψε με τον Παναθηναϊκό.",
+    "en": "Olympiacos plays Panathinaikos tonight.",
+    "person": 2,
+    "answer": "παίζει"
+   }
+  },
+  {
+   "id": "v42",
+   "unit": 4,
+   "lemma": "φτιάχνω",
+   "type": "Type A (-ω)",
+   "english": "to make; to fix",
+   "forms": [
+    "φτιάχνω",
+    "φτιάχνεις",
+    "φτιάχνει",
+    "φτιάχνουμε",
+    "φτιάχνετε",
+    "φτιάχνουν"
+   ],
+   "etymology": "Medieval φτειάνω, probably from Ancient εὐθειάζω 'to make straight' (from ευθύς 'straight'). To 'straighten out' something.",
+   "explanation": "Φτιάχνω καφέ / φαγητό. Also 'fix': Φτιάχνω το ποδήλατο.",
+   "example": {
+    "el": "Η γιαγιά φτιάχνει σπανακόπιτα για όλη την οικογένεια.",
+    "en": "Grandma makes spinach pie for the whole family."
+   },
+   "quiz": {
+    "el": "Εσείς ___ καφέ; – Ναι, ελληνικό!",
+    "en": "Are you making coffee? – Yes, Greek coffee!",
+    "person": 4,
+    "answer": "φτιάχνετε"
+   }
+  },
+  {
+   "id": "v43",
+   "unit": 5,
+   "lemma": "πάω",
+   "type": "irregular / special",
+   "english": "to go (short form of πηγαίνω)",
+   "forms": [
+    "πάω",
+    "πας",
+    "πάει",
+    "πάμε",
+    "πάτε",
+    "πάνε"
+   ],
+   "etymology": "Short everyday form of πηγαίνω (from Ancient ὑπάγω 'to go away').",
+   "explanation": "Πάμε! = Let's go! Πάμε για καφέ; = Shall we go for coffee?",
+   "example": {
+    "el": "Πάμε για καφέ στο Θησείο;",
+    "en": "Shall we go for coffee in Thiseio?"
+   },
+   "quiz": {
+    "el": "Το λεωφορείο 250 ___ στη Φιλοσοφική.",
+    "en": "Bus 250 goes to the School of Philosophy.",
+    "person": 2,
+    "answer": "πάει"
+   }
+  },
+  {
+   "id": "v44",
+   "unit": 5,
+   "lemma": "ακούω",
+   "type": "irregular / special",
+   "english": "to hear, to listen",
+   "forms": [
+    "ακούω",
+    "ακούς",
+    "ακούει",
+    "ακούμε",
+    "ακούτε",
+    "ακούνε"
+   ],
+   "etymology": "Ancient ἀκούω. English 'acoustic' comes from it.",
+   "explanation": "Ακούω μουσική / ραδιόφωνο. Watch the forms: ακούς, ακούει, ακούμε.",
+   "example": {
+    "el": "Στην ταβέρνα ακούμε ζωντανή μουσική με μπουζούκι.",
+    "en": "In the taverna we listen to live bouzouki music."
+   },
+   "quiz": {
+    "el": "Τι μουσική ___, Θανάση;",
+    "en": "What music do you listen to, Thanasis?",
+    "person": 1,
+    "answer": "ακούς"
+   }
+  },
+  {
+   "id": "v45",
+   "unit": 5,
+   "lemma": "λέω",
+   "type": "irregular / special",
+   "english": "to say, to tell",
+   "forms": [
+    "λέω",
+    "λες",
+    "λέει",
+    "λέμε",
+    "λέτε",
+    "λένε"
+   ],
+   "etymology": "From Ancient λέγω 'to say, to gather'. Same root as λόγος, λέξη 'word', and English 'lexicon', 'dialogue'.",
+   "explanation": "Με λένε… = They call me… / My name is… Τα λέμε! = See you!",
+   "example": {
+    "el": "Πριν από το φαγητό οι Έλληνες λένε «Καλή όρεξη!».",
+    "en": "Before eating, Greeks say 'Bon appétit!'"
+   },
+   "quiz": {
+    "el": "Ο Λέο και η Μία ___ τα νέα τους.",
+    "en": "Leo and Mia tell their news.",
+    "person": 5,
+    "answer": "λένε"
+   }
+  },
+  {
+   "id": "v46",
+   "unit": 5,
+   "lemma": "τρώω",
+   "type": "irregular / special",
+   "english": "to eat",
+   "forms": [
+    "τρώω",
+    "τρως",
+    "τρώει",
+    "τρώμε",
+    "τρώτε",
+    "τρώνε"
+   ],
+   "etymology": "From Ancient τρώγω 'to gnaw, to munch'. Το τρωκτικό = rodent ('the gnawer').",
+   "explanation": "Τρώω πρωινό / μεσημεριανό / βραδινό. Irregular forms: τρως, τρώει, τρώμε.",
+   "example": {
+    "el": "Το Πάσχα οι Έλληνες τρώνε αρνί στη σούβλα.",
+    "en": "At Easter Greeks eat lamb on the spit."
+   },
+   "quiz": {
+    "el": "Κάθε Κυριακή εγώ και οι γονείς μου ___ στην ταβέρνα.",
+    "en": "Every Sunday my parents and I eat at the taverna.",
+    "person": 3,
+    "answer": "τρώμε"
+   }
+  },
+  {
+   "id": "v47",
+   "unit": 5,
+   "lemma": "πίνω",
+   "type": "Type A (-ω)",
+   "english": "to drink",
+   "forms": [
+    "πίνω",
+    "πίνεις",
+    "πίνει",
+    "πίνουμε",
+    "πίνετε",
+    "πίνουν"
+   ],
+   "etymology": "Ancient πίνω. The 'symposium' (συμπόσιο) was literally 'drinking together' (συν + πίνω).",
+   "explanation": "Πίνω καφέ / νερό / ούζο. Βγαίνω για ποτό = I go out for a drink.",
+   "example": {
+    "el": "Οι Έλληνες πίνουν φρέντο όλη τη μέρα.",
+    "en": "Greeks drink freddo all day long."
+   },
+   "quiz": {
+    "el": "Εσείς ___ ούζο ή τσίπουρο;",
+    "en": "Do you drink ouzo or tsipouro?",
+    "person": 4,
+    "answer": "πίνετε"
+   }
+  },
+  {
+   "id": "v48",
+   "unit": 5,
+   "lemma": "τρέχω",
+   "type": "Type A (-ω)",
+   "english": "to run; to hurry",
+   "forms": [
+    "τρέχω",
+    "τρέχεις",
+    "τρέχει",
+    "τρέχουμε",
+    "τρέχετε",
+    "τρέχουν"
+   ],
+   "etymology": "Ancient τρέχω 'to run'. Ο τροχός 'wheel' comes from the same root.",
+   "explanation": "Τρέχω = run, but also 'be in a hurry': Τρέχω, έχω τεστ!",
+   "example": {
+    "el": "Κάθε Νοέμβριο χιλιάδες άνθρωποι τρέχουν τον Μαραθώνιο της Αθήνας.",
+    "en": "Every November thousands of people run the Athens Marathon."
+   },
+   "quiz": {
+    "el": "Η Άνε ___, γιατί έχει τεστ στα ελληνικά.",
+    "en": "Ane is hurrying because she has a Greek test.",
+    "person": 2,
+    "answer": "τρέχει"
+   }
+  },
+  {
+   "id": "v49",
+   "unit": 5,
+   "lemma": "ξυπνάω",
+   "type": "Type B1 (-άω)",
+   "english": "to wake up",
+   "forms": [
+    "ξυπνάω",
+    "ξυπνάς",
+    "ξυπνάει",
+    "ξυπνάμε",
+    "ξυπνάτε",
+    "ξυπνάνε"
+   ],
+   "etymology": "From Ancient ἐξυπνίζω (ἐκ 'out of' + ὕπνος 'sleep'). Ο ύπνος gives English 'hypnosis'.",
+   "explanation": "Ξυπνάω νωρίς / αργά. Opposite of κοιμάμαι.",
+   "example": {
+    "el": "Στα νησιά ξυπνάμε με τον ήχο της θάλασσας.",
+    "en": "On the islands we wake up to the sound of the sea."
+   },
+   "quiz": {
+    "el": "Οι Έλληνες ___ αργά το Σαββατοκύριακο.",
+    "en": "Greeks wake up late at the weekend.",
+    "person": 5,
+    "answer": "ξυπνάνε"
+   }
+  },
+  {
+   "id": "v50",
+   "unit": 5,
+   "lemma": "κοιμάμαι",
+   "type": "irregular / special",
+   "english": "to sleep",
+   "forms": [
+    "κοιμάμαι",
+    "κοιμάσαι",
+    "κοιμάται",
+    "κοιμόμαστε",
+    "κοιμάστε",
+    "κοιμούνται"
+   ],
+   "etymology": "Ancient κοιμάομαι. Το κοιμητήριο ('cemetery') literally means 'sleeping place'.",
+   "explanation": "Ends in -άμαι: κοιμάμαι, κοιμάσαι, κοιμάται, κοιμόμαστε, κοιμάστε, κοιμούνται.",
+   "example": {
+    "el": "Το καλοκαίρι πολλοί Έλληνες κοιμούνται το μεσημέρι.",
+    "en": "In summer many Greeks sleep at midday."
+   },
+   "quiz": {
+    "el": "Εσύ τι ώρα ___ το Σάββατο;",
+    "en": "What time do you go to sleep on Saturday?",
+    "person": 1,
+    "answer": "κοιμάσαι"
+   }
+  },
+  {
+   "id": "v51",
+   "unit": 5,
+   "lemma": "ντύνομαι",
+   "type": "irregular / special",
+   "english": "to get dressed",
+   "forms": [
+    "ντύνομαι",
+    "ντύνεσαι",
+    "ντύνεται",
+    "ντυνόμαστε",
+    "ντύνεστε",
+    "ντύνονται"
+   ],
+   "etymology": "From Ancient ἐνδύω 'to put on clothes' (ἐν 'in' + δύω 'get into'). Το ντύσιμο = clothing, the way you dress.",
+   "explanation": "Ends in -ομαι. Watch the stress move: ντυνόμαστε. Ντύνομαι πειρατής = I dress up as a pirate.",
+   "example": {
+    "el": "Στις Απόκριες τα παιδιά ντύνονται πειρατές και πριγκίπισσες.",
+    "en": "At Carnival children dress up as pirates and princesses."
+   },
+   "quiz": {
+    "el": "Εμείς ___ γρήγορα και πάμε στη δουλειά.",
+    "en": "We get dressed quickly and go to work.",
+    "person": 3,
+    "answer": "ντυνόμαστε"
+   }
+  },
+  {
+   "id": "v52",
+   "unit": 5,
+   "lemma": "ετοιμάζομαι",
+   "type": "irregular / special",
+   "english": "to get ready",
+   "forms": [
+    "ετοιμάζομαι",
+    "ετοιμάζεσαι",
+    "ετοιμάζεται",
+    "ετοιμαζόμαστε",
+    "ετοιμάζεστε",
+    "ετοιμάζονται"
+   ],
+   "etymology": "From έτοιμος 'ready' (Ancient ἕτοιμος).",
+   "explanation": "Ends in -ομαι. Ετοιμάζομαι για… = I'm getting ready for…",
+   "example": {
+    "el": "Η οικογένεια ετοιμάζεται για το Πάσχα στο χωριό.",
+    "en": "The family is getting ready for Easter in the village."
+   },
+   "quiz": {
+    "el": "Εσύ ___ για τις εξετάσεις;",
+    "en": "Are you getting ready for the exams?",
+    "person": 1,
+    "answer": "ετοιμάζεσαι"
+   }
+  },
+  {
+   "id": "v53",
+   "unit": 5,
+   "lemma": "βλέπω",
+   "type": "Type A (-ω)",
+   "english": "to see, to watch",
+   "forms": [
+    "βλέπω",
+    "βλέπεις",
+    "βλέπει",
+    "βλέπουμε",
+    "βλέπετε",
+    "βλέπουν"
+   ],
+   "etymology": "Ancient βλέπω 'to look'.",
+   "explanation": "Βλέπω τηλεόραση / ταινία. Τα λέμε = see you, but θα σε δω = I'll see you.",
+   "example": {
+    "el": "Από τον Λυκαβηττό βλέπουμε όλη την Αθήνα.",
+    "en": "From Lycabettus we see the whole of Athens."
+   },
+   "quiz": {
+    "el": "Εσείς ___ την Ακρόπολη από το μπαλκόνι σας;",
+    "en": "Can you see the Acropolis from your balcony?",
+    "person": 4,
+    "answer": "βλέπετε"
+   }
+  },
+  {
+   "id": "v54",
+   "unit": 5,
+   "lemma": "βγαίνω",
+   "type": "Type A (-ω)",
+   "english": "to go out",
+   "forms": [
+    "βγαίνω",
+    "βγαίνεις",
+    "βγαίνει",
+    "βγαίνουμε",
+    "βγαίνετε",
+    "βγαίνουν"
+   ],
+   "etymology": "Medieval Greek, from Ancient ἐκβαίνω 'to step out' (ἐκ 'out' + βαίνω 'go').",
+   "explanation": "Βγαίνω έξω = I go out. Βγαίνω για ποτό / με την παρέα μου.",
+   "example": {
+    "el": "Την Παρασκευή το βράδυ βγαίνουμε στου Ψυρρή.",
+    "en": "On Friday night we go out in Psyrri."
+   },
+   "quiz": {
+    "el": "Ο Φλαβιάν ___ έξω με την παρέα του.",
+    "en": "Flavian goes out with his friends.",
+    "person": 2,
+    "answer": "βγαίνει"
+   }
+  },
+  {
+   "id": "v55",
+   "unit": 5,
+   "lemma": "προτιμάω",
+   "type": "Type B1 (-άω)",
+   "english": "to prefer",
+   "forms": [
+    "προτιμάω",
+    "προτιμάς",
+    "προτιμάει",
+    "προτιμάμε",
+    "προτιμάτε",
+    "προτιμάνε"
+   ],
+   "etymology": "Προ 'before' + τιμάω 'to honour, to value': to value one thing before another.",
+   "explanation": "Προτιμώ (short form) το τσάι από τον καφέ = I prefer tea to coffee.",
+   "example": {
+    "el": "Προτιμάω τα μικρά νησιά, όπως η Φολέγανδρος.",
+    "en": "I prefer small islands, like Folegandros."
+   },
+   "quiz": {
+    "el": "Ο Φλαβιάν ___ την ηλεκτρονική μουσική.",
+    "en": "Flavian prefers electronic music.",
+    "person": 2,
+    "answer": "προτιμάει"
+   }
+  },
+  {
+   "id": "v56",
+   "unit": 5,
+   "lemma": "κανονίζω",
+   "type": "Type A (-ω)",
+   "english": "to arrange, to plan",
+   "forms": [
+    "κανονίζω",
+    "κανονίζεις",
+    "κανονίζει",
+    "κανονίζουμε",
+    "κανονίζετε",
+    "κανονίζουν"
+   ],
+   "etymology": "From κανόνας 'rule', Ancient κανών 'measuring rod'. English 'canon'. To arrange = to put something in order.",
+   "explanation": "Κανονίζουμε ραντεβού = we arrange a meeting. Κανονίστηκε! = It's settled!",
+   "example": {
+    "el": "Κανονίζουμε ραντεβού στο Σύνταγμα στις τρεις.",
+    "en": "We arrange to meet at Syntagma at three."
+   },
+   "quiz": {
+    "el": "Εμείς ___ τις διακοπές μας στην Κέρκυρα.",
+    "en": "We are planning our holiday in Corfu.",
+    "person": 3,
+    "answer": "κανονίζουμε"
+   }
+  },
+  {
+   "id": "v57",
+   "unit": 5,
+   "lemma": "ξεκινάω",
+   "type": "Type B1 (-άω)",
+   "english": "to start, to set off",
+   "forms": [
+    "ξεκινάω",
+    "ξεκινάς",
+    "ξεκινάει",
+    "ξεκινάμε",
+    "ξεκινάτε",
+    "ξεκινάνε"
+   ],
+   "etymology": "Ξε- (from ἐκ 'out') + κινώ 'to move'. Η κίνηση = movement; English 'kinetic', 'cinema'.",
+   "explanation": "Ξεκινάω τη δουλειά στις 8. Η άνοιξη ξεκινάει τον Μάρτιο.",
+   "example": {
+    "el": "Τον Μάρτιο ξεκινάει η άνοιξη.",
+    "en": "Spring starts in March."
+   },
+   "quiz": {
+    "el": "Οι Έλληνες ___ τη δουλειά περίπου στις οκτώ.",
+    "en": "Greeks start work at about eight.",
+    "person": 5,
+    "answer": "ξεκινάνε"
+   }
+  },
+  {
+   "id": "v58",
+   "unit": 5,
+   "lemma": "τελειώνω",
+   "type": "Type A (-ω)",
+   "english": "to finish",
+   "forms": [
+    "τελειώνω",
+    "τελειώνεις",
+    "τελειώνει",
+    "τελειώνουμε",
+    "τελειώνετε",
+    "τελειώνουν"
+   ],
+   "etymology": "From τέλειος 'complete', τέλος 'end'. English 'teleology'.",
+   "explanation": "Τελειώνω τη δουλειά. Τέλος! = The end!",
+   "example": {
+    "el": "Τον Μάιο τελειώνουν τα μαθήματα στο πανεπιστήμιο.",
+    "en": "In May the lessons at the university finish."
+   },
+   "quiz": {
+    "el": "Η δουλειά μου ___ στις πέντε.",
+    "en": "My work finishes at five.",
+    "person": 2,
+    "answer": "τελειώνει"
+   }
+  },
+  {
+   "id": "v59",
+   "unit": 5,
+   "lemma": "παίρνω",
+   "type": "Type A (-ω)",
+   "english": "to take; to get",
+   "forms": [
+    "παίρνω",
+    "παίρνεις",
+    "παίρνει",
+    "παίρνουμε",
+    "παίρνετε",
+    "παίρνουν"
+   ],
+   "etymology": "From Ancient ἐπαίρω 'to lift up' (ἐπί + αἴρω 'raise').",
+   "explanation": "Παίρνω το λεωφορείο / έναν καφέ. Σε παίρνω τηλέφωνο = I'll call you.",
+   "example": {
+    "el": "Παίρνω το πλοίο από τον Πειραιά για την Πάρο.",
+    "en": "I take the boat from Piraeus to Paros."
+   },
+   "quiz": {
+    "el": "Εσύ ___ το μετρό ή το λεωφορείο;",
+    "en": "Do you take the metro or the bus?",
+    "person": 1,
+    "answer": "παίρνεις"
+   }
+  },
+  {
+   "id": "v60",
+   "unit": 5,
+   "lemma": "γυρίζω",
+   "type": "Type A (-ω)",
+   "english": "to return; to turn",
+   "forms": [
+    "γυρίζω",
+    "γυρίζεις",
+    "γυρίζει",
+    "γυρίζουμε",
+    "γυρίζετε",
+    "γυρίζουν"
+   ],
+   "etymology": "From γύρος 'circle, turn' (Ancient γῦρος). The food 'gyros' is named after the meat that turns on the spit!",
+   "explanation": "Γυρίζω στο σπίτι = I come back home.",
+   "example": {
+    "el": "Τον Σεπτέμβριο οι Αθηναίοι γυρίζουν από τα νησιά.",
+    "en": "In September Athenians come back from the islands."
+   },
+   "quiz": {
+    "el": "Ο μπαμπάς ___ σπίτι μετά τη δουλειά.",
+    "en": "Dad comes home after work.",
+    "person": 2,
+    "answer": "γυρίζει"
+   }
+  },
+  {
+   "id": "v61",
+   "unit": 5,
+   "lemma": "περιμένω",
+   "type": "Type A (-ω)",
+   "english": "to wait (for)",
+   "forms": [
+    "περιμένω",
+    "περιμένεις",
+    "περιμένει",
+    "περιμένουμε",
+    "περιμένετε",
+    "περιμένουν"
+   ],
+   "etymology": "Περί 'around' + μένω 'to stay': to stay around until something comes.",
+   "explanation": "Περιμένω το λεωφορείο. No word for 'for': Σε περιμένω = I'm waiting for you.",
+   "example": {
+    "el": "Περιμένουμε το πλοίο στο λιμάνι της Ραφήνας.",
+    "en": "We are waiting for the boat at the port of Rafina."
+   },
+   "quiz": {
+    "el": "Εσύ ___ το λεωφορείο 608;",
+    "en": "Are you waiting for bus 608?",
+    "person": 1,
+    "answer": "περιμένεις"
+   }
+  }
+ ],
+ "words": [
+  {
+   "id": "n01",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το μάθημα",
+   "plural": "τα μαθήματα",
+   "english": "lesson, class",
+   "etymology": "From μανθάνω 'to learn' (same root as μαθαίνω). English 'mathematics' = 'things learned'.",
+   "explanation": "Neuter in -μα: plural adds -τα → μαθήματα. Same pattern: το όνομα → τα ονόματα.",
+   "example": {
+    "el": "Έχω μάθημα ελληνικών κάθε Τρίτη.",
+    "en": "I have a Greek lesson every Tuesday."
+   },
+   "wrong_plurals": [
+    "τα μαθήμα",
+    "οι μαθήματες"
+   ]
+  },
+  {
+   "id": "n02",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο καθηγητής",
+   "plural": "οι καθηγητές",
+   "english": "teacher, professor",
+   "etymology": "From Ancient καθηγέομαι 'to lead the way' (κατά + ἡγέομαι 'lead'). The teacher is the one who leads. Feminine: η καθηγήτρια.",
+   "explanation": "Masculine in -ής: plural -ές. Ο καθηγητής / η καθηγήτρια.",
+   "example": {
+    "el": "Ο καθηγητής μας είναι από την Κρήτη.",
+    "en": "Our teacher is from Crete."
+   },
+   "wrong_plurals": [
+    "οι καθηγητοί",
+    "οι καθηγητάδες"
+   ]
+  },
+  {
+   "id": "n03",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο φοιτητής",
+   "plural": "οι φοιτητές",
+   "english": "university student",
+   "etymology": "From Ancient φοιτάω 'to go regularly (to a place or a teacher)'. Feminine: η φοιτήτρια.",
+   "explanation": "Φοιτητής = university student; μαθητής = school pupil.",
+   "example": {
+    "el": "Πολλοί φοιτητές Erasmus μένουν στην Αθήνα.",
+    "en": "Many Erasmus students live in Athens."
+   },
+   "wrong_plurals": [
+    "οι φοιτητοί",
+    "οι φοιτήτριες"
+   ]
+  },
+  {
+   "id": "n04",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η τάξη",
+   "plural": "οι τάξεις",
+   "english": "class, classroom; order",
+   "etymology": "From Ancient τάσσω 'to arrange, put in order'. English 'syntax' and 'taxonomy'.",
+   "explanation": "Feminine in -η: plural -εις (like η άσκηση → οι ασκήσεις).",
+   "example": {
+    "el": "Στην τάξη μας έχουμε φοιτητές από δέκα χώρες.",
+    "en": "In our class we have students from ten countries."
+   },
+   "wrong_plurals": [
+    "οι τάξες",
+    "οι τάξοι"
+   ]
+  },
+  {
+   "id": "n05",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το παιδί",
+   "plural": "τα παιδιά",
+   "english": "child",
+   "etymology": "From Ancient παιδίον, little form of παις 'child'. English 'pediatrics'. Παιδιά! = Guys! (to friends)",
+   "explanation": "Neuter in -ί: plural -ιά, with the stress at the end.",
+   "example": {
+    "el": "Τα παιδιά παίζουν στην πλατεία του χωριού.",
+    "en": "The children play in the village square."
+   },
+   "wrong_plurals": [
+    "τα παίδια",
+    "οι παιδιές"
+   ]
+  },
+  {
+   "id": "n06",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η εφημερίδα",
+   "plural": "οι εφημερίδες",
+   "english": "newspaper",
+   "etymology": "From Ancient ἐφήμερος 'lasting one day' (ἐπί 'on' + ἡμέρα 'day'). English 'ephemeral'. A newspaper lives for one day!",
+   "explanation": "Feminine in -α: plural -ες.",
+   "example": {
+    "el": "Ο παππούς διαβάζει την εφημερίδα στο καφενείο.",
+    "en": "Grandpa reads the newspaper at the café."
+   },
+   "wrong_plurals": [
+    "οι εφημερίδοι",
+    "τα εφημερίδα"
+   ]
+  },
+  {
+   "id": "n07",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η άσκηση",
+   "plural": "οι ασκήσεις",
+   "english": "exercise",
+   "etymology": "From Ancient ἀσκέω 'to train, to practise'. English 'ascetic' (someone who trains themselves strictly).",
+   "explanation": "Feminine in -ση: plural -σεις, and the stress moves: άσκηση → ασκήσεις.",
+   "example": {
+    "el": "Γράφω τις ασκήσεις στο τετράδιο.",
+    "en": "I write the exercises in my notebook."
+   },
+   "wrong_plurals": [
+    "οι άσκησες",
+    "οι ασκήσες"
+   ]
+  },
+  {
+   "id": "n08",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το σπίτι",
+   "plural": "τα σπίτια",
+   "english": "house, home",
+   "etymology": "From Latin 'hospitium' (guest house), Byzantine σπίτιον. Related to English 'hospital' and 'hospitality'.",
+   "explanation": "Neuter in -ι: plural -ια. Στο σπίτι = at home.",
+   "example": {
+    "el": "Στη Σαντορίνη τα σπίτια είναι άσπρα και μπλε.",
+    "en": "On Santorini the houses are white and blue."
+   },
+   "wrong_plurals": [
+    "τα σπίτες",
+    "τα σπιτιά"
+   ]
+  },
+  {
+   "id": "n09",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η χώρα",
+   "plural": "οι χώρες",
+   "english": "country",
+   "etymology": "Ancient χώρα 'land, place, space'. Η Χώρα is also what islanders call the main town of an island!",
+   "explanation": "Feminine in -α: plural -ες.",
+   "example": {
+    "el": "Η Ελλάδα είναι μια όμορφη χώρα.",
+    "en": "Greece is a beautiful country."
+   },
+   "wrong_plurals": [
+    "οι χώροι",
+    "τα χώρα"
+   ]
+  },
+  {
+   "id": "n10",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η γλώσσα",
+   "plural": "οι γλώσσες",
+   "english": "language; tongue",
+   "etymology": "Ancient γλῶσσα 'tongue, language'. English 'glossary' and 'polyglot' (πολύ + γλώσσα).",
+   "explanation": "Feminine in -α: plural -ες. Η μητρική γλώσσα = mother tongue.",
+   "example": {
+    "el": "Η ελληνική γλώσσα έχει ιστορία τριών χιλιάδων χρόνων.",
+    "en": "The Greek language has a history of three thousand years."
+   },
+   "wrong_plurals": [
+    "οι γλώσσοι",
+    "οι γλωσσάδες"
+   ]
+  },
+  {
+   "id": "n11",
+   "unit": 2,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο αριθμός",
+   "plural": "οι αριθμοί",
+   "english": "number",
+   "etymology": "Ancient ἀριθμός 'number, counting'. English 'arithmetic'.",
+   "explanation": "Masculine in -ός: plural -οί.",
+   "example": {
+    "el": "Ο αριθμός του λεωφορείου για τη Φιλοσοφική είναι 250.",
+    "en": "The bus number for the School of Philosophy is 250."
+   },
+   "wrong_plurals": [
+    "οι αριθμές",
+    "τα αριθμά"
+   ]
+  },
+  {
+   "id": "n12",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το πανεπιστήμιο",
+   "plural": "τα πανεπιστήμια",
+   "english": "university",
+   "etymology": "Παν 'all' + επιστήμη 'knowledge, science': the place of all knowledge.",
+   "explanation": "Neuter in -ιο: plural -ια.",
+   "example": {
+    "el": "Το Πανεπιστήμιο Αθηνών είναι από το 1837.",
+    "en": "The University of Athens dates from 1837."
+   },
+   "wrong_plurals": [
+    "τα πανεπιστήμιοι",
+    "οι πανεπιστήμιες"
+   ]
+  },
+  {
+   "id": "n13",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η σχολή",
+   "plural": "οι σχολές",
+   "english": "faculty, school (of a university)",
+   "etymology": "Ancient σχολή meant 'free time, leisure' — time spent on discussion and learning. From it came Latin 'schola' → English 'school'.",
+   "explanation": "Η Φιλοσοφική Σχολή = School of Philosophy. Feminine in -ή: plural -ές.",
+   "example": {
+    "el": "Η Φιλοσοφική Σχολή είναι στην Πανεπιστημιούπολη.",
+    "en": "The School of Philosophy is on the university campus."
+   },
+   "wrong_plurals": [
+    "οι σχολοί",
+    "τα σχολά"
+   ]
+  },
+  {
+   "id": "n14",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η βιβλιοθήκη",
+   "plural": "οι βιβλιοθήκες",
+   "english": "library; bookcase",
+   "etymology": "Βιβλίο 'book' + θήκη 'case, box'. French 'bibliothèque' comes from the Greek.",
+   "explanation": "Feminine in -η: plural -ες (not -εις, because it's an -κη word like η θήκη).",
+   "example": {
+    "el": "Η Γεννάδειος Βιβλιοθήκη στην Αθήνα έχει πολλά παλιά βιβλία.",
+    "en": "The Gennadius Library in Athens has many old books."
+   },
+   "wrong_plurals": [
+    "οι βιβλιοθήκεις",
+    "οι βιβλιοθήκοι"
+   ]
+  },
+  {
+   "id": "n15",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το βιβλίο",
+   "plural": "τα βιβλία",
+   "english": "book",
+   "etymology": "From βύβλος 'papyrus', named after the Phoenician port Byblos that sold papyrus. English 'Bible' and 'bibliography'.",
+   "explanation": "Neuter in -ο: plural -α.",
+   "example": {
+    "el": "Διαβάζω ένα βιβλίο για την ιστορία της Κρήτης.",
+    "en": "I'm reading a book about the history of Crete."
+   },
+   "wrong_plurals": [
+    "τα βιβλίοι",
+    "οι βιβλίες"
+   ]
+  },
+  {
+   "id": "n16",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το διάλειμμα",
+   "plural": "τα διαλείμματα",
+   "english": "break (between lessons)",
+   "etymology": "From Ancient διαλείπω 'to leave a gap' (διά + λείπω 'leave').",
+   "explanation": "Neuter in -μα: plural -ματα. Note the double μμ.",
+   "example": {
+    "el": "Στο διάλειμμα πίνουμε καφέ στο κυλικείο.",
+    "en": "During the break we drink coffee at the canteen."
+   },
+   "wrong_plurals": [
+    "τα διάλειμμες",
+    "τα διαλείμματες"
+   ]
+  },
+  {
+   "id": "n17",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το εστιατόριο",
+   "plural": "τα εστιατόρια",
+   "english": "restaurant",
+   "etymology": "From Ancient ἑστιάω 'to host a meal at the hearth', from ἑστία 'hearth' (Εστία / Hestia, goddess of the home fire).",
+   "explanation": "Neuter in -ιο: plural -ια. Η ταβέρνα is the traditional Greek restaurant.",
+   "example": {
+    "el": "Το εστιατόριο της σχολής έχει ωραίο και φτηνό φαγητό.",
+    "en": "The faculty restaurant has nice, cheap food."
+   },
+   "wrong_plurals": [
+    "τα εστιατόριοι",
+    "οι εστιατόριες"
+   ]
+  },
+  {
+   "id": "n18",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το αμφιθέατρο",
+   "plural": "τα αμφιθέατρα",
+   "english": "amphitheatre, lecture hall",
+   "etymology": "Αμφί 'on both sides, around' + θέατρο 'theatre' (from θεάομαι 'to watch'). The ancient theatre at Epidaurus is a famous example.",
+   "explanation": "Neuter in -ο: plural -α.",
+   "example": {
+    "el": "Το αρχαίο θέατρο της Επιδαύρου έχει τέλεια ακουστική.",
+    "en": "The ancient theatre of Epidaurus has perfect acoustics."
+   },
+   "wrong_plurals": [
+    "τα αμφιθέατροι",
+    "οι αμφιθέατρες"
+   ]
+  },
+  {
+   "id": "n19",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο πίνακας",
+   "plural": "οι πίνακες",
+   "english": "board; painting; table (chart)",
+   "etymology": "Ancient πίναξ 'wooden board, tablet'. A painting was made on a board.",
+   "explanation": "Masculine in -ας: plural -ες.",
+   "example": {
+    "el": "Στην Εθνική Πινακοθήκη βλέπουμε πίνακες του Γκίκα.",
+    "en": "In the National Gallery we see paintings by Ghikas."
+   },
+   "wrong_plurals": [
+    "οι πίνακοι",
+    "οι πινάκοι"
+   ]
+  },
+  {
+   "id": "n20",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το παράθυρο",
+   "plural": "τα παράθυρα",
+   "english": "window",
+   "etymology": "Παρά 'beside' + θύρα 'door': the opening next to the door.",
+   "explanation": "Neuter in -ο: plural -α.",
+   "example": {
+    "el": "Από το παράθυρο βλέπω τη θάλασσα.",
+    "en": "From the window I see the sea."
+   },
+   "wrong_plurals": [
+    "τα παράθυροι",
+    "οι παράθυρες"
+   ]
+  },
+  {
+   "id": "n21",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο υπολογιστής",
+   "plural": "οι υπολογιστές",
+   "english": "computer",
+   "etymology": "From υπολογίζω 'to calculate' (υπό + λόγος 'reckoning'). The computer = 'the calculator'.",
+   "explanation": "Masculine in -ής: plural -ές (like ο φοιτητής).",
+   "example": {
+    "el": "Στη βιβλιοθήκη υπάρχουν υπολογιστές για τους φοιτητές.",
+    "en": "In the library there are computers for the students."
+   },
+   "wrong_plurals": [
+    "οι υπολογιστοί",
+    "οι υπολογιστάδες"
+   ]
+  },
+  {
+   "id": "n22",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το τετράδιο",
+   "plural": "τα τετράδια",
+   "english": "notebook",
+   "etymology": "From τετρα- 'four': originally a booklet made of four folded sheets.",
+   "explanation": "Neuter in -ιο: plural -ια.",
+   "example": {
+    "el": "Γράφω τις νέες λέξεις σε ένα τετράδιο.",
+    "en": "I write the new words in a notebook."
+   },
+   "wrong_plurals": [
+    "τα τετράδιοι",
+    "οι τετράδιες"
+   ]
+  },
+  {
+   "id": "n23",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το μολύβι",
+   "plural": "τα μολύβια",
+   "english": "pencil",
+   "etymology": "From Ancient μόλυβδος 'lead (the metal)' — pencils were once made with lead.",
+   "explanation": "Neuter in -ι: plural -ια.",
+   "example": {
+    "el": "Τα παιδιά γράφουν με μολύβι στο σχολείο.",
+    "en": "Children write with a pencil at school."
+   },
+   "wrong_plurals": [
+    "τα μολύβες",
+    "οι μολύβοι"
+   ]
+  },
+  {
+   "id": "n24",
+   "unit": 3,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το πτυχίο",
+   "plural": "τα πτυχία",
+   "english": "(university) degree",
+   "etymology": "From πτυχή 'fold' — a diploma was a folded document.",
+   "explanation": "Neuter in -ιο: plural -ια. Παίρνω πτυχίο = I get a degree.",
+   "example": {
+    "el": "Η Μαρία παίρνει το πτυχίο της από το Αριστοτέλειο Πανεπιστήμιο.",
+    "en": "Maria gets her degree from Aristotle University."
+   },
+   "wrong_plurals": [
+    "τα πτυχίοι",
+    "οι πτυχίες"
+   ]
+  },
+  {
+   "id": "n25",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η οικογένεια",
+   "plural": "οι οικογένειες",
+   "english": "family",
+   "etymology": "Οίκος 'house' + γένος 'kin, birth'. Same roots as English 'economy', 'ecology' and 'genetics'.",
+   "explanation": "Feminine in -α: plural -ες. Stress on the 3rd syllable from the end: οι-κο-γέ-νει-α.",
+   "example": {
+    "el": "Το Πάσχα όλη η οικογένεια πηγαίνει στο χωριό.",
+    "en": "At Easter the whole family goes to the village."
+   },
+   "wrong_plurals": [
+    "οι οικογένειοι",
+    "τα οικογένεια"
+   ]
+  },
+  {
+   "id": "n26",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο πατέρας",
+   "plural": "οι πατέρες",
+   "english": "father",
+   "etymology": "Ancient πατήρ, Latin 'pater', English 'father' — all from the same Indo-European word. 'Patriarch', 'patriot'.",
+   "explanation": "Masculine in -ας: plural -ες. Informal: ο μπαμπάς.",
+   "example": {
+    "el": "Ο πατέρας μου είναι ψαράς στη Μήλο.",
+    "en": "My father is a fisherman on Milos."
+   },
+   "wrong_plurals": [
+    "οι πατέροι",
+    "οι πατεράδες"
+   ]
+  },
+  {
+   "id": "n27",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η μητέρα",
+   "plural": "οι μητέρες",
+   "english": "mother",
+   "etymology": "Ancient μήτηρ, Latin 'mater', English 'mother'. Η μητρόπολη = 'mother city'.",
+   "explanation": "Feminine in -α: plural -ες. Informal: η μαμά.",
+   "example": {
+    "el": "Η μητέρα μου φτιάχνει τον καλύτερο μουσακά.",
+    "en": "My mother makes the best moussaka."
+   },
+   "wrong_plurals": [
+    "οι μητέροι",
+    "οι μητεράδες"
+   ]
+  },
+  {
+   "id": "n28",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο αδερφός",
+   "plural": "οι αδερφοί",
+   "english": "brother",
+   "etymology": "Ancient ἀδελφός: ἀ- 'same' + δελφύς 'womb' — 'from the same womb'. The city Philadelphia = 'brotherly love'.",
+   "explanation": "Masculine in -ός: plural -οί. Brothers and sisters together = τα αδέρφια.",
+   "example": {
+    "el": "Ο αδερφός μου δουλεύει στη Θεσσαλονίκη.",
+    "en": "My brother works in Thessaloniki."
+   },
+   "wrong_plurals": [
+    "οι αδερφές",
+    "τα αδερφά"
+   ]
+  },
+  {
+   "id": "n29",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η αδερφή",
+   "plural": "οι αδερφές",
+   "english": "sister",
+   "etymology": "Feminine of αδερφός (ἀ- 'same' + δελφύς 'womb').",
+   "explanation": "Feminine in -ή: plural -ές. Careful: οι αδερφές = sisters, οι αδερφοί = brothers.",
+   "example": {
+    "el": "Η μεγάλη μου αδερφή μένει στα Χανιά.",
+    "en": "My big sister lives in Chania."
+   },
+   "wrong_plurals": [
+    "οι αδερφοί",
+    "οι αδερφήδες"
+   ]
+  },
+  {
+   "id": "n30",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο παππούς",
+   "plural": "οι παππούδες",
+   "english": "grandfather",
+   "etymology": "Ancient πάππος 'grandfather'. English 'pope' and 'papa' are related baby-talk words.",
+   "explanation": "Irregular plural with -δες: ο παππούς → οι παππούδες.",
+   "example": {
+    "el": "Ο παππούς μου έχει ελαιόκτημα στην Καλαμάτα.",
+    "en": "My grandfather has an olive grove in Kalamata."
+   },
+   "wrong_plurals": [
+    "οι παπποί",
+    "οι παππούς"
+   ]
+  },
+  {
+   "id": "n31",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η γιαγιά",
+   "plural": "οι γιαγιάδες",
+   "english": "grandmother",
+   "etymology": "An affectionate word from children's speech. Similar words exist all over the Balkans.",
+   "explanation": "Plural with -δες: η γιαγιά → οι γιαγιάδες.",
+   "example": {
+    "el": "Η γιαγιά μου στη Μάνη φτιάχνει τους καλύτερους λουκουμάδες.",
+    "en": "My grandmother in Mani makes the best loukoumades."
+   },
+   "wrong_plurals": [
+    "οι γιαγιές",
+    "οι γιαγιοί"
+   ]
+  },
+  {
+   "id": "n32",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο γιος",
+   "plural": "οι γιοι",
+   "english": "son",
+   "etymology": "From Ancient υἱός 'son'.",
+   "explanation": "Short masculine noun: ο γιος → οι γιοι.",
+   "example": {
+    "el": "Ο γιος τους σπουδάζει Ιατρική στην Πάτρα.",
+    "en": "Their son studies Medicine in Patras."
+   },
+   "wrong_plurals": [
+    "οι γιες",
+    "τα γιοια"
+   ]
+  },
+  {
+   "id": "n33",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η κόρη",
+   "plural": "οι κόρες",
+   "english": "daughter",
+   "etymology": "Ancient κόρη 'girl, maiden'. The statues of young women on the Acropolis are called Κόρες (Korai).",
+   "explanation": "Feminine in -η: plural -ες (not -εις).",
+   "example": {
+    "el": "Η κόρη τους είναι αρχαιολόγος στους Δελφούς.",
+    "en": "Their daughter is an archaeologist in Delphi."
+   },
+   "wrong_plurals": [
+    "οι κόρεις",
+    "οι κόροι"
+   ]
+  },
+  {
+   "id": "n34",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο εγγονός",
+   "plural": "τα εγγόνια",
+   "english": "grandson (plural: grandchildren)",
+   "etymology": "From Ancient ἔκγονος 'descendant' (ἐκ 'from' + γόνος 'offspring').",
+   "explanation": "Tricky plural: τα εγγόνια (neuter!) = grandchildren. Η εγγονή = granddaughter.",
+   "example": {
+    "el": "Τα εγγόνια επισκέπτονται τη γιαγιά στη Σάμο κάθε καλοκαίρι.",
+    "en": "The grandchildren visit grandma on Samos every summer."
+   },
+   "wrong_plurals": [
+    "οι εγγονοί",
+    "οι εγγονές"
+   ]
+  },
+  {
+   "id": "n35",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο θείος",
+   "plural": "οι θείοι",
+   "english": "uncle",
+   "etymology": "Ancient θεῖος 'uncle'. Η θεία = aunt.",
+   "explanation": "Masculine in -ος: plural -οι.",
+   "example": {
+    "el": "Ο θείος μου έχει ένα μικρό καΐκι στην Ύδρα.",
+    "en": "My uncle has a small boat on Hydra."
+   },
+   "wrong_plurals": [
+    "οι θείες",
+    "τα θεία"
+   ]
+  },
+  {
+   "id": "n36",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο ξάδερφος",
+   "plural": "τα ξαδέρφια",
+   "english": "cousin (male)",
+   "etymology": "From Ancient ἐξάδελφος (ἐξ + ἀδελφός) — a 'brother once removed'.",
+   "explanation": "Tricky plural: τα ξαδέρφια (neuter) = cousins. Η ξαδέρφη = female cousin.",
+   "example": {
+    "el": "Τον Αύγουστο όλα τα ξαδέρφια είμαστε μαζί στο χωριό.",
+    "en": "In August all of us cousins are together in the village."
+   },
+   "wrong_plurals": [
+    "οι ξάδερφοι",
+    "οι ξαδέρφες"
+   ]
+  },
+  {
+   "id": "n37",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "mf",
+   "singular": "ο / η σύζυγος",
+   "plural": "οι σύζυγοι",
+   "english": "husband / wife (spouse)",
+   "etymology": "Συν 'together' + ζυγός 'yoke': two people under the same yoke.",
+   "explanation": "Same word for husband (ο σύζυγος) and wife (η σύζυγος). Everyday: ο άντρας μου / η γυναίκα μου.",
+   "example": {
+    "el": "Ο σύζυγός της είναι από την Κέρκυρα.",
+    "en": "Her husband is from Corfu."
+   },
+   "wrong_plurals": [
+    "οι σύζυγες",
+    "τα σύζυγα"
+   ]
+  },
+  {
+   "id": "n38",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το όνομα",
+   "plural": "τα ονόματα",
+   "english": "name",
+   "etymology": "Ancient ὄνομα. English 'anonymous', 'synonym'. Η ονομαστική γιορτή = name day.",
+   "explanation": "Neuter in -μα: plural -ματα, and the stress moves: όνομα → ονόματα.",
+   "example": {
+    "el": "Στην Ελλάδα γιορτάζουμε το όνομά μας, όχι μόνο τα γενέθλια.",
+    "en": "In Greece we celebrate our name day, not only our birthday."
+   },
+   "wrong_plurals": [
+    "τα όνομα",
+    "τα ονόμα"
+   ]
+  },
+  {
+   "id": "n39",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το επώνυμο",
+   "plural": "τα επώνυμα",
+   "english": "surname",
+   "etymology": "Επί 'upon' + όνομα 'name': the name on top of your first name. English 'eponym'.",
+   "explanation": "Neuter in -ο: plural -α. Many Greek surnames tell the region: -άκης (Crete), -όπουλος (Peloponnese).",
+   "example": {
+    "el": "Το επώνυμο Παπαδάκης είναι από την Κρήτη.",
+    "en": "The surname Papadakis is from Crete."
+   },
+   "wrong_plurals": [
+    "τα επώνυμοι",
+    "οι επώνυμες"
+   ]
+  },
+  {
+   "id": "n40",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η δουλειά",
+   "plural": "οι δουλειές",
+   "english": "work, job",
+   "etymology": "From δούλος 'slave' → δουλεύω 'to serve' → 'to work'.",
+   "explanation": "Feminine in -ά: plural -ές. Τι δουλειά κάνεις; = What do you do?",
+   "example": {
+    "el": "Πολλοί νέοι βρίσκουν δουλειά στα νησιά το καλοκαίρι.",
+    "en": "Many young people find work on the islands in summer."
+   },
+   "wrong_plurals": [
+    "οι δουλειάδες",
+    "οι δουλειοί"
+   ]
+  },
+  {
+   "id": "n41",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το επάγγελμα",
+   "plural": "τα επαγγέλματα",
+   "english": "profession",
+   "etymology": "From Ancient ἐπαγγέλλομαι 'to announce, to profess' (what you publicly declare you do).",
+   "explanation": "Neuter in -μα: plural -ματα.",
+   "example": {
+    "el": "Ο ψαράς είναι ένα παλιό επάγγελμα στα νησιά.",
+    "en": "Fisherman is an old profession on the islands."
+   },
+   "wrong_plurals": [
+    "τα επάγγελμες",
+    "τα επαγγέλμα"
+   ]
+  },
+  {
+   "id": "n42",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "mf",
+   "singular": "ο / η γιατρός",
+   "plural": "οι γιατροί",
+   "english": "doctor",
+   "etymology": "From Ancient ἰατρός 'healer'. English 'psychiatry', 'paediatrician'. Hippocrates from Kos is the 'father of medicine'.",
+   "explanation": "Same word for a man or a woman: ο γιατρός / η γιατρός.",
+   "example": {
+    "el": "Ο Ιπποκράτης, ο πατέρας της Ιατρικής, είναι από την Κω.",
+    "en": "Hippocrates, the father of medicine, is from Kos."
+   },
+   "wrong_plurals": [
+    "οι γιατρές",
+    "οι γιατροίδες"
+   ]
+  },
+  {
+   "id": "n43",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "mf",
+   "singular": "ο / η δικηγόρος",
+   "plural": "οι δικηγόροι",
+   "english": "lawyer",
+   "etymology": "Δίκη 'trial' + ἀγορεύω 'to speak in public' (in the αγορά): the one who speaks at trials.",
+   "explanation": "Same word for a man or a woman: ο / η δικηγόρος.",
+   "example": {
+    "el": "Η Κατερίνα είναι δικηγόρος στον Πειραιά.",
+    "en": "Katerina is a lawyer in Piraeus."
+   },
+   "wrong_plurals": [
+    "οι δικηγόρες",
+    "οι δικηγόροις"
+   ]
+  },
+  {
+   "id": "n44",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "mf",
+   "singular": "ο / η ηθοποιός",
+   "plural": "οι ηθοποιοί",
+   "english": "actor / actress",
+   "etymology": "Ήθος 'character' + ποιώ 'to make': someone who makes characters.",
+   "explanation": "Same word for a man or a woman: ο / η ηθοποιός.",
+   "example": {
+    "el": "Η Μελίνα Μερκούρη είναι μια διάσημη Ελληνίδα ηθοποιός.",
+    "en": "Melina Mercouri is a famous Greek actress."
+   },
+   "wrong_plurals": [
+    "οι ηθοποιές",
+    "οι ηθοποιάδες"
+   ]
+  },
+  {
+   "id": "n45",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο μάγειρας",
+   "plural": "οι μάγειρες",
+   "english": "cook, chef",
+   "etymology": "Ancient μάγειρος — the person who prepared the sacrifice and the meal. Feminine: η μαγείρισσα.",
+   "explanation": "Masculine in -ας: plural -ες.",
+   "example": {
+    "el": "Ο μάγειρας της ταβέρνας ψήνει φρέσκα ψάρια.",
+    "en": "The taverna's cook grills fresh fish."
+   },
+   "wrong_plurals": [
+    "οι μάγειροι",
+    "οι μαγείροι"
+   ]
+  },
+  {
+   "id": "n46",
+   "unit": 4,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η ηλικία",
+   "plural": "οι ηλικίες",
+   "english": "age",
+   "etymology": "Ancient ἡλικία 'age, time of life'.",
+   "explanation": "Πόσων χρονών είσαι; asks the age; η ηλικία is the noun.",
+   "example": {
+    "el": "Στην Ικαρία πολλοί άνθρωποι ζουν μέχρι μεγάλη ηλικία.",
+    "en": "On Ikaria many people live to an old age."
+   },
+   "wrong_plurals": [
+    "οι ηλικίοι",
+    "τα ηλικία"
+   ]
+  },
+  {
+   "id": "a01",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "μεγάλος",
+    "f": "μεγάλη",
+    "n": "μεγάλο"
+   },
+   "english": "big",
+   "etymology": "From Ancient μέγας 'great'. English 'mega', 'megaphone'. Μέγας Αλέξανδρος = Alexander the Great.",
+   "explanation": "-ος, -η, -ο: ο μεγάλος αδερφός, η μεγάλη αδερφή, το μεγάλο σπίτι.",
+   "example": {
+    "el": "Η Κρήτη είναι το πιο μεγάλο νησί της Ελλάδας.",
+    "en": "Crete is the biggest island in Greece."
+   },
+   "quiz": {
+    "el": "Η Κρήτη είναι ένα ___ νησί.",
+    "en": "Crete is a big island.",
+    "gender": "n",
+    "answer": "μεγάλο"
+   }
+  },
+  {
+   "id": "a02",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "μικρός",
+    "f": "μικρή",
+    "n": "μικρό"
+   },
+   "english": "small, little; young",
+   "etymology": "Ancient μικρός 'small'. English 'microscope', 'microphone'.",
+   "explanation": "-ός, -ή, -ό. Ο μικρός μου αδερφός = my little (younger) brother.",
+   "example": {
+    "el": "Η Φολέγανδρος είναι ένα μικρό και ήσυχο νησί.",
+    "en": "Folegandros is a small, quiet island."
+   },
+   "quiz": {
+    "el": "Η ___ μου αδερφή μένει στην Πάτρα.",
+    "en": "My little sister lives in Patras.",
+    "gender": "f",
+    "answer": "μικρή"
+   }
+  },
+  {
+   "id": "a03",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "ωραίος",
+    "f": "ωραία",
+    "n": "ωραίο"
+   },
+   "english": "beautiful, nice",
+   "etymology": "From ώρα 'season, the right time' — something 'in its prime season' is beautiful.",
+   "explanation": "-ος, -α, -ο. Ωραία! = Great! / Nice!",
+   "example": {
+    "el": "Το ηλιοβασίλεμα στο Σούνιο είναι πολύ ωραίο.",
+    "en": "The sunset at Sounio is very beautiful."
+   },
+   "quiz": {
+    "el": "Η Ύδρα έχει ___ λιμάνι.",
+    "en": "Hydra has a beautiful harbour.",
+    "gender": "n",
+    "answer": "ωραίο"
+   }
+  },
+  {
+   "id": "a04",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "καινούργιος",
+    "f": "καινούργια",
+    "n": "καινούργιο"
+   },
+   "english": "new",
+   "etymology": "Καινός 'new' + έργο 'work': 'newly made'.",
+   "explanation": "-ος, -α, -ο. Καινούργιος = brand new; νέος = new / young.",
+   "example": {
+    "el": "Το καινούργιο Μουσείο της Ακρόπολης είναι από το 2009.",
+    "en": "The new Acropolis Museum dates from 2009."
+   },
+   "quiz": {
+    "el": "Έχω μια ___ ζακέτα.",
+    "en": "I have a new cardigan.",
+    "gender": "f",
+    "answer": "καινούργια"
+   }
+  },
+  {
+   "id": "a05",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "παλιός",
+    "f": "παλιά",
+    "n": "παλιό"
+   },
+   "english": "old (things)",
+   "etymology": "From Ancient παλαιός 'old, ancient'. English 'palaeontology'.",
+   "explanation": "-ός, -ά, -ό. For things; for people we say μεγάλος / ηλικιωμένος.",
+   "example": {
+    "el": "Η Πλάκα είναι η πιο παλιά γειτονιά της Αθήνας.",
+    "en": "Plaka is the oldest neighbourhood in Athens."
+   },
+   "quiz": {
+    "el": "Ο παππούς έχει ένα ___ ραδιόφωνο.",
+    "en": "Grandpa has an old radio.",
+    "gender": "n",
+    "answer": "παλιό"
+   }
+  },
+  {
+   "id": "a06",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "εύκολος",
+    "f": "εύκολη",
+    "n": "εύκολο"
+   },
+   "english": "easy",
+   "etymology": "Ancient εὔκολος: εὖ 'well' + an old root — originally 'good-tempered, easy to please'.",
+   "explanation": "-ος, -η, -ο. Opposite: δύσκολος.",
+   "example": {
+    "el": "Τα ελληνικά δεν είναι εύκολη γλώσσα, αλλά είναι πολύ ωραία!",
+    "en": "Greek isn't an easy language, but it's very beautiful!"
+   },
+   "quiz": {
+    "el": "Αυτή είναι μια ___ άσκηση.",
+    "en": "This is an easy exercise.",
+    "gender": "f",
+    "answer": "εύκολη"
+   }
+  },
+  {
+   "id": "a07",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "δύσκολος",
+    "f": "δύσκολη",
+    "n": "δύσκολο"
+   },
+   "english": "difficult",
+   "etymology": "Ancient δύσκολος: δυσ- 'bad, hard' + the same root as εύκολος — originally 'hard to please'.",
+   "explanation": "-ος, -η, -ο. Opposite: εύκολος.",
+   "example": {
+    "el": "Ο δρόμος για το Άγιον Όρος είναι δύσκολος.",
+    "en": "The road to Mount Athos is difficult."
+   },
+   "quiz": {
+    "el": "Το ρήμα «τρώω» είναι ___.",
+    "en": "The verb 'τρώω' is difficult.",
+    "gender": "n",
+    "answer": "δύσκολο"
+   }
+  },
+  {
+   "id": "a08",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "ζεστός",
+    "f": "ζεστή",
+    "n": "ζεστό"
+   },
+   "english": "hot, warm",
+   "etymology": "From Ancient ζέω 'to boil'. Η ζέστη = heat.",
+   "explanation": "-ός, -ή, -ό. But for weather: κάνει ζέστη.",
+   "example": {
+    "el": "Στο καφενείο πίνουμε ζεστό ελληνικό καφέ.",
+    "en": "At the café we drink hot Greek coffee."
+   },
+   "quiz": {
+    "el": "Η σούπα είναι πολύ ___.",
+    "en": "The soup is very hot.",
+    "gender": "f",
+    "answer": "ζεστή"
+   }
+  },
+  {
+   "id": "a09",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "κρύος",
+    "f": "κρύα",
+    "n": "κρύο"
+   },
+   "english": "cold",
+   "etymology": "Ancient κρύος 'icy cold'. English 'cryogenic'.",
+   "explanation": "-ος, -α, -ο. For weather: κάνει κρύο.",
+   "example": {
+    "el": "Το καλοκαίρι πίνουμε κρύο φρέντο.",
+    "en": "In summer we drink a cold freddo."
+   },
+   "quiz": {
+    "el": "Θέλω μια ___ μπίρα, παρακαλώ.",
+    "en": "I'd like a cold beer, please.",
+    "gender": "f",
+    "answer": "κρύα"
+   }
+  },
+  {
+   "id": "a10",
+   "unit": 4,
+   "kind": "adjective",
+   "forms": {
+    "m": "φτηνός",
+    "f": "φτηνή",
+    "n": "φτηνό"
+   },
+   "english": "cheap",
+   "etymology": "From Ancient εὐθηνός 'plentiful' (when things are plentiful, they are cheap).",
+   "explanation": "-ός, -ή, -ό. Opposite: ακριβός (expensive).",
+   "example": {
+    "el": "Στη λαϊκή αγορά τα φρούτα είναι φρέσκα και φτηνά.",
+    "en": "At the street market the fruit is fresh and cheap."
+   },
+   "quiz": {
+    "el": "Ο καφές στο κυλικείο είναι ___.",
+    "en": "The coffee at the canteen is cheap.",
+    "gender": "m",
+    "answer": "φτηνός"
+   }
+  },
+  {
+   "id": "n47",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο καιρός",
+   "plural": "οι καιροί",
+   "english": "weather; time",
+   "etymology": "Ancient καιρός meant 'the right moment'. Today it means weather and also time: Πόσον καιρό; = How long?",
+   "explanation": "Masculine in -ός: plural -οί. Τι καιρό κάνει; = What's the weather like?",
+   "example": {
+    "el": "Ο καιρός στην Ελλάδα είναι συνήθως καλός.",
+    "en": "The weather in Greece is usually good."
+   },
+   "wrong_plurals": [
+    "οι καιρές",
+    "τα καιρά"
+   ]
+  },
+  {
+   "id": "n48",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η εποχή",
+   "plural": "οι εποχές",
+   "english": "season; era",
+   "etymology": "Ancient ἐποχή 'a stop, a fixed point in time' (from ἐπέχω 'to hold back'). English 'epoch'.",
+   "explanation": "Feminine in -ή: plural -ές.",
+   "example": {
+    "el": "Η αγαπημένη μου εποχή στην Ελλάδα είναι η άνοιξη.",
+    "en": "My favourite season in Greece is spring."
+   },
+   "wrong_plurals": [
+    "οι εποχοί",
+    "οι εποχήδες"
+   ]
+  },
+  {
+   "id": "n49",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο χειμώνας",
+   "plural": "οι χειμώνες",
+   "english": "winter",
+   "etymology": "Ancient χειμών 'winter, storm'.",
+   "explanation": "Masculine in -ας: plural -ες. Τον χειμώνα = in winter.",
+   "example": {
+    "el": "Τον χειμώνα χιονίζει στον Παρνασσό.",
+    "en": "In winter it snows on Mount Parnassus."
+   },
+   "wrong_plurals": [
+    "οι χειμώνοι",
+    "οι χειμωνάδες"
+   ]
+  },
+  {
+   "id": "n50",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το καλοκαίρι",
+   "plural": "τα καλοκαίρια",
+   "english": "summer",
+   "etymology": "Medieval καλοκαίριον: καλός 'good' + καιρός 'weather' — the season of good weather.",
+   "explanation": "Neuter in -ι: plural -ια. Το καλοκαίρι = in summer.",
+   "example": {
+    "el": "Το καλοκαίρι πηγαίνουμε διακοπές στις Κυκλάδες.",
+    "en": "In summer we go on holiday to the Cyclades."
+   },
+   "wrong_plurals": [
+    "τα καλοκαίρες",
+    "οι καλοκαίροι"
+   ]
+  },
+  {
+   "id": "n51",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η άνοιξη",
+   "plural": "οι ανοίξεις",
+   "english": "spring",
+   "etymology": "From ανοίγω 'to open' — the season when nature opens up.",
+   "explanation": "Feminine in -η: plural -εις, and the stress moves: άνοιξη → ανοίξεις.",
+   "example": {
+    "el": "Την άνοιξη η Κρήτη είναι γεμάτη λουλούδια.",
+    "en": "In spring Crete is full of flowers."
+   },
+   "wrong_plurals": [
+    "οι άνοιξες",
+    "οι ανοίξες"
+   ]
+  },
+  {
+   "id": "n52",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το φθινόπωρο",
+   "plural": "τα φθινόπωρα",
+   "english": "autumn",
+   "etymology": "Φθίνω 'to wane, to fade' + οπώρα 'late summer, fruit season': the end of the fruit season.",
+   "explanation": "Neuter in -ο: plural -α.",
+   "example": {
+    "el": "Το φθινόπωρο μαζεύουμε σταφύλια στη Νεμέα.",
+    "en": "In autumn we harvest grapes in Nemea."
+   },
+   "wrong_plurals": [
+    "τα φθινόπωροι",
+    "οι φθινόπωρες"
+   ]
+  },
+  {
+   "id": "n53",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο ήλιος",
+   "plural": "οι ήλιοι",
+   "english": "sun",
+   "etymology": "Ancient ἥλιος. English 'helium' (first found in the sun) and 'heliocentric'.",
+   "explanation": "Έχει ήλιο = it's sunny. Η λιακάδα = sunshine.",
+   "example": {
+    "el": "Η Ελλάδα έχει ήλιο πάνω από διακόσιες πενήντα μέρες τον χρόνο.",
+    "en": "Greece has sunshine more than 250 days a year."
+   },
+   "wrong_plurals": [
+    "οι ήλιες",
+    "τα ήλια"
+   ]
+  },
+  {
+   "id": "n54",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η θάλασσα",
+   "plural": "οι θάλασσες",
+   "english": "sea",
+   "etymology": "Ancient θάλασσα, a very old word from before Greek. English 'thalassotherapy'.",
+   "explanation": "Feminine in -α: plural -ες.",
+   "example": {
+    "el": "Το Αιγαίο είναι η θάλασσα ανάμεσα στην Ελλάδα και την Τουρκία.",
+    "en": "The Aegean is the sea between Greece and Turkey."
+   },
+   "wrong_plurals": [
+    "οι θάλασσοι",
+    "οι θαλάσσες"
+   ]
+  },
+  {
+   "id": "n55",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το σύννεφο",
+   "plural": "τα σύννεφα",
+   "english": "cloud",
+   "etymology": "Συν 'together' + νέφος 'cloud': clouds gathered together.",
+   "explanation": "Neuter in -ο: plural -α. Έχει συννεφιά = it's cloudy.",
+   "example": {
+    "el": "Σήμερα δεν έχει ούτε ένα σύννεφο πάνω από την Ακρόπολη.",
+    "en": "Today there isn't a single cloud above the Acropolis."
+   },
+   "wrong_plurals": [
+    "τα σύννεφοι",
+    "οι σύννεφες"
+   ]
+  },
+  {
+   "id": "n56",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η βροχή",
+   "plural": "οι βροχές",
+   "english": "rain",
+   "etymology": "From Ancient βρέχω 'to wet'. Βρέχει = it's raining.",
+   "explanation": "Feminine in -ή: plural -ές.",
+   "example": {
+    "el": "Τον Νοέμβριο έχει πολλές βροχές στα Γιάννενα.",
+    "en": "In November there is a lot of rain in Ioannina."
+   },
+   "wrong_plurals": [
+    "οι βροχοί",
+    "οι βροχήδες"
+   ]
+  },
+  {
+   "id": "n57",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το χιόνι",
+   "plural": "τα χιόνια",
+   "english": "snow",
+   "etymology": "Ancient χιών 'snow'. Χιονίζει = it's snowing.",
+   "explanation": "Neuter in -ι: plural -ια.",
+   "example": {
+    "el": "Στο Μέτσοβο έχει πολύ χιόνι τον χειμώνα.",
+    "en": "In Metsovo there is a lot of snow in winter."
+   },
+   "wrong_plurals": [
+    "τα χιόνες",
+    "οι χιόνοι"
+   ]
+  },
+  {
+   "id": "n58",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η εβδομάδα",
+   "plural": "οι εβδομάδες",
+   "english": "week",
+   "etymology": "From Ancient ἑβδομάς 'a group of seven', from επτά 'seven'.",
+   "explanation": "Feminine in -α: plural -ες.",
+   "example": {
+    "el": "Μένω μια εβδομάδα στη Νάξο.",
+    "en": "I'm staying one week on Naxos."
+   },
+   "wrong_plurals": [
+    "οι εβδομάδοι",
+    "τα εβδομάδα"
+   ]
+  },
+  {
+   "id": "n59",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "m",
+   "singular": "ο μήνας",
+   "plural": "οι μήνες",
+   "english": "month",
+   "etymology": "Ancient μήν 'month', related to μήνη 'moon' — months were counted by the moon.",
+   "explanation": "Masculine in -ας: plural -ες.",
+   "example": {
+    "el": "Ο Αύγουστος είναι ο μήνας των διακοπών στην Ελλάδα.",
+    "en": "August is the holiday month in Greece."
+   },
+   "wrong_plurals": [
+    "οι μήνοι",
+    "οι μηνάδες"
+   ]
+  },
+  {
+   "id": "n60",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το πρωινό",
+   "plural": "τα πρωινά",
+   "english": "breakfast; morning",
+   "etymology": "From πρωί 'morning' (Ancient πρωΐ 'early').",
+   "explanation": "Τρώω πρωινό = I have breakfast. Also μεσημεριανό (lunch), βραδινό (dinner).",
+   "example": {
+    "el": "Ένα ελληνικό πρωινό: γιαούρτι με μέλι και καρύδια.",
+    "en": "A Greek breakfast: yoghurt with honey and walnuts."
+   },
+   "wrong_plurals": [
+    "τα πρωινοί",
+    "οι πρωινές"
+   ]
+  },
+  {
+   "id": "n61",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το λεωφορείο",
+   "plural": "τα λεωφορεία",
+   "english": "bus",
+   "etymology": "From λεωφόρος 'avenue', Ancient λεωφόρος 'carrying people' (λεώς 'people' + φέρω 'carry').",
+   "explanation": "Neuter in -ο: plural -α (λεωφορεί-ο → λεωφορεί-α).",
+   "example": {
+    "el": "Το λεωφορείο για το Σούνιο φεύγει από το Πεδίον του Άρεως.",
+    "en": "The bus to Sounio leaves from Pedion tou Areos."
+   },
+   "wrong_plurals": [
+    "τα λεωφορείοι",
+    "οι λεωφορείες"
+   ]
+  },
+  {
+   "id": "n62",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το εισιτήριο",
+   "plural": "τα εισιτήρια",
+   "english": "ticket",
+   "etymology": "From Ancient εἴσειμι 'to go in': the paper that lets you enter.",
+   "explanation": "Neuter in -ιο: plural -ια.",
+   "example": {
+    "el": "Τα εισιτήρια για την Ακρόπολη είναι πιο φτηνά τον χειμώνα.",
+    "en": "Tickets for the Acropolis are cheaper in winter."
+   },
+   "wrong_plurals": [
+    "τα εισιτήριοι",
+    "οι εισιτήριες"
+   ]
+  },
+  {
+   "id": "n63",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η συναυλία",
+   "plural": "οι συναυλίες",
+   "english": "concert",
+   "etymology": "Συν 'together' + αυλός 'flute' (the ancient Greek pipe): playing music together.",
+   "explanation": "Feminine in -ία: plural -ίες.",
+   "example": {
+    "el": "Το καλοκαίρι έχει συναυλίες στο Ηρώδειο, κάτω από την Ακρόπολη.",
+    "en": "In summer there are concerts at the Herodeion, below the Acropolis."
+   },
+   "wrong_plurals": [
+    "οι συναυλίοι",
+    "τα συναυλία"
+   ]
+  },
+  {
+   "id": "n64",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η παραλία",
+   "plural": "οι παραλίες",
+   "english": "beach",
+   "etymology": "Παρά 'beside' + άλς 'sea, salt': the place beside the sea.",
+   "explanation": "Feminine in -ία: plural -ίες.",
+   "example": {
+    "el": "Η παραλία του Ναυαγίου στη Ζάκυνθο είναι πολύ διάσημη.",
+    "en": "Navagio beach on Zakynthos is very famous."
+   },
+   "wrong_plurals": [
+    "οι παραλίοι",
+    "οι παραλιάδες"
+   ]
+  },
+  {
+   "id": "n65",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το γυμναστήριο",
+   "plural": "τα γυμναστήρια",
+   "english": "gym",
+   "etymology": "From γυμνός 'naked' — ancient athletes trained without clothes. English 'gymnasium'.",
+   "explanation": "Neuter in -ιο: plural -ια.",
+   "example": {
+    "el": "Στην Ολυμπία βλέπουμε το αρχαίο γυμναστήριο των αθλητών.",
+    "en": "At Olympia we see the ancient gymnasium of the athletes."
+   },
+   "wrong_plurals": [
+    "τα γυμναστήριοι",
+    "οι γυμναστήριες"
+   ]
+  },
+  {
+   "id": "n66",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "f",
+   "singular": "η γιορτή",
+   "plural": "οι γιορτές",
+   "english": "celebration; name day",
+   "etymology": "From Ancient ἑορτή 'feast, festival'.",
+   "explanation": "Feminine in -ή: plural -ές. Χρόνια πολλά! = Happy name day / birthday!",
+   "example": {
+    "el": "Στις 23 Απριλίου είναι η γιορτή του Γιώργου.",
+    "en": "On 23 April it is George's name day."
+   },
+   "wrong_plurals": [
+    "οι γιορτοί",
+    "οι γιορτήδες"
+   ]
+  },
+  {
+   "id": "n67",
+   "unit": 5,
+   "kind": "noun",
+   "gender": "n",
+   "singular": "το ραντεβού",
+   "plural": "τα ραντεβού",
+   "english": "appointment, date",
+   "etymology": "From French 'rendez-vous' ('present yourselves').",
+   "explanation": "A loanword, so it never changes: το ραντεβού → τα ραντεβού.",
+   "example": {
+    "el": "Έχουμε ραντεβού στις τρεις στη στάση του 250.",
+    "en": "We are meeting at three at the 250 bus stop."
+   },
+   "wrong_plurals": [
+    "τα ραντεβούδες",
+    "τα ραντεβούα"
+   ]
+  }
+ ]
+}
