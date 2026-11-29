@@ -171,7 +171,7 @@ def build_lesson(n):
 # ---------- Telegram ----------
 
 def api(method, **params):
-    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip().strip('"').removeprefix("bot")
     if not token:
         sys.exit("TELEGRAM_BOT_TOKEN is not set.")
     data = urllib.parse.urlencode(
@@ -186,7 +186,7 @@ def api(method, **params):
 
 
 def send(n):
-    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not chat:
         sys.exit("TELEGRAM_CHAT_ID is not set. Run `python bot.py chatid` first.")
     messages, quizzes = build_lesson(n)
