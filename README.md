@@ -35,7 +35,7 @@ You need a free GitHub account. GitHub runs the bot for you once a day; your com
    Open the finished run: the log shows `chat id: 123456789`.
 4. **Save the chat id as a second secret:** name `TELEGRAM_CHAT_ID`, value the number from step 3.
 5. *(Optional)* Under *Settings → Secrets and variables → Actions → Variables* add
-   `STUDENT_NAME` (used in the greeting) and `START_DATE` (the date of lesson 1, like `2026-12-01`).
+   `STUDENT_NAME` (used in the greeting) and `START_DATE` (the date of lesson 1, like `2026-11-30`).
 6. **Test it:** *Actions → Daily Greek lesson → Run workflow* with action `send`. The lesson arrives in Telegram within a minute.
 
 That's it. From now on it runs by itself every morning.
