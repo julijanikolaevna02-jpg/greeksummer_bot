@@ -36,6 +36,9 @@ import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from translit import text as ru  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 TZ = ZoneInfo("Europe/Istanbul")
 PRONOUNS = ["εγώ", "εσύ", "αυτός / αυτή / αυτό", "εμείς", "εσείς", "αυτοί / αυτές / αυτά"]
@@ -47,6 +50,15 @@ VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
 
 def e(text):
     return html.escape(text, quote=False)
+
+
+def tr(greek):
+    """Greek text with its Russian transcription: 'μένω [мэ́но]'."""
+    return f"{greek} [{ru(greek)}]"
+
+
+def meaning(item):
+    return item["english"]
 
 
 def cut(text, limit):
@@ -64,23 +76,27 @@ def lesson_number(today=None):
 def verb_card(v, n):
     name = os.environ.get("STUDENT_NAME", "").strip()
     hello = f"☀️ <b>Καλημέρα{', ' + e(name) if name else ''}!</b>  Lesson {n + 1}"
-    table = "\n".join(f"{p:<20} {f}" for p, f in zip(PRONOUNS, v["forms"]))
+    table = "\n".join(f"{p:<20} {f:<13} [{ru(f)}]" for p, f in zip(PRONOUNS, v["forms"]))
     return (
         f"{hello}\n\n"
         f"🔤 <b>VERB OF THE DAY</b>\n"
-        f"<b>{e(v['lemma'])}</b> — {e(v['english'])}\n"
+        f"<b>{e(v['lemma'])}</b> [{e(ru(v['lemma']))}] — {e(meaning(v))}\n"
         f"<i>{e(v['type'])} · unit {v['unit']}</i>\n\n"
         f"<pre>{e(table)}</pre>\n"
         f"📜 <b>Etymology:</b> {e(v['etymology'])}\n\n"
-        f"💡 {e(v['explanation'])}"
+        f"💡 {e(v['explanation'])}\n\n"
+        f"<i>Транскрипция: θ и δ — как английское th (think / this), ударение: а́</i>"
     )
 
 
 def word_title(w):
     if w["kind"] == "noun":
-        return f"<b>{e(w['singular'])}</b> (plural: {e(w['plural'])}) — {e(w['english'])}"
+        return (f"<b>{e(w['singular'])}</b> [{e(ru(w['singular']))}]\n"
+                f"plural: {e(w['plural'])} [{e(ru(w['plural']))}]\n"
+                f"— {e(meaning(w))}")
     f = w["forms"]
-    return f"<b>{e(f['m'])}, {e(f['f'])}, {e(f['n'])}</b> — {e(w['english'])}"
+    forms = "\n".join(f"{g}: {e(tr(f[k]))}" for g, k in (("♂", "m"), ("♀", "f"), ("⚪", "n")))
+    return f"<b>{e(f['m'])}, {e(f['f'])}, {e(f['n'])}</b> — {e(meaning(w))}\n{forms}"
 
 
 def word_card(w):
@@ -97,25 +113,25 @@ def word_card(w):
 def sentences_card(v, w):
     return (
         "🇬🇷 <b>IN CONTEXT</b>  (tap the grey text to see the translation)\n\n"
-        f"🔹 {e(v['example']['el'])}\n<tg-spoiler>{e(v['example']['en'])}</tg-spoiler>\n\n"
-        f"🔹 {e(w['example']['el'])}\n<tg-spoiler>{e(w['example']['en'])}</tg-spoiler>"
+        f"🔹 {e(v['example']['el'])}\n<i>[{e(ru(v['example']['el']))}]</i>\n<tg-spoiler>{e(v['example']['en'])}</tg-spoiler>\n\n"
+        f"🔹 {e(w['example']['el'])}\n<i>[{e(ru(w['example']['el']))}]</i>\n<tg-spoiler>{e(w['example']['en'])}</tg-spoiler>"
     )
 
 
 # ---------- quiz builders: (question, options, correct_index, explanation) ----------
 
-def shuffled(rng, correct, wrong, k=3):
+def shuffled(rng, correct, wrong, k=3, show=tr):
     wrong = [x for x in dict.fromkeys(wrong) if x != correct]
     opts = [correct] + rng.sample(wrong, min(k, len(wrong)))
     rng.shuffle(opts)
-    return opts, opts.index(correct)
+    return [show(o) for o in opts], opts.index(correct)
 
 
 def verb_quiz(v, rng):
     q = v["quiz"]
     opts, idx = shuffled(rng, q["answer"], v["forms"])
-    question = f"✍️ Pick the right form of «{v['lemma']}»:\n\n{q['el']}"
-    expl = f"{PRONOUNS[q['person']]} → {q['answer']}. {q['en']}"
+    question = f"✍️ Pick the right form of «{tr(v['lemma'])}»:\n\n{q['el']}\n[{ru(q['el'])}]"
+    expl = f"{PRONOUNS[q['person']]} → {tr(q['answer'])}. {q['en']}"
     return question, opts, idx, expl
 
 
@@ -123,19 +139,19 @@ def word_quiz(w, n, rng):
     if w["kind"] == "adjective":
         q = w["quiz"]
         opts, idx = shuffled(rng, q["answer"], list(w["forms"].values()))
-        question = f"🧩 Pick the right ending of «{w['forms']['m']}»:\n\n{q['el']}"
-        expl = f"The noun is {GENDER_NAME[q['gender']]} → {q['answer']}. {q['en']}"
+        question = f"🧩 Pick the right ending of «{tr(w['forms']['m'])}»:\n\n{q['el']}\n[{ru(q['el'])}]"
+        expl = f"The noun is {GENDER_NAME[q['gender']]} → {tr(q['answer'])}. {q['en']}"
         return question, opts, idx, expl
     bare = w["singular"].split()[-1]
     if n % 2 == 0:  # gender day
-        opts = ["ο", "η", "το"] + (["ο / η (both)"] if w["gender"] == "mf" else [])
-        correct = {"m": "ο", "f": "η", "n": "το", "mf": "ο / η (both)"}[w["gender"]]
-        question = f"🧩 Masculine, feminine or neuter?\nWhich article goes with «{bare}» ({w['english']})?"
+        opts = ["ο [о]", "η [и]", "το [то]"] + (["ο / η (both)"] if w["gender"] == "mf" else [])
+        correct = {"m": "ο [о]", "f": "η [и]", "n": "το [то]", "mf": "ο / η (both)"}[w["gender"]]
+        question = f"🧩 Masculine, feminine or neuter?\nWhich article goes with «{tr(bare)}» ({meaning(w)})?"
         expl = f"{w['singular']} is {GENDER_NAME[w['gender']]}. Plural: {w['plural']}."
         return question, opts, opts.index(correct), expl
     opts, idx = shuffled(rng, w["plural"], w["wrong_plurals"])
-    question = f"🧩 Singular → plural\nWhat is the plural of «{w['singular']}» ({w['english']})?"
-    expl = f"{w['singular']} → {w['plural']}. {w['explanation']}"
+    question = f"🧩 Singular → plural\nWhat is the plural of «{tr(w['singular'])}» ({meaning(w)})?"
+    expl = f"{w['singular']} → {tr(w['plural'])}. {w['explanation']}"
     return question, opts, idx, expl
 
 
@@ -150,10 +166,10 @@ def review_quiz(n, rng):
     else:
         return None
     shown = item["lemma"] if label else (item["singular"] if item["kind"] == "noun" else item["forms"]["m"])
-    others = [x["english"] for x in pool if x is not item]
-    opts, idx = shuffled(rng, item["english"], others)
-    question = f"🔁 Review: what does «{shown}» mean?"
-    expl = f"{shown} = {item['english']}. {item['example']['el']}"
+    others = [meaning(x) for x in pool if x is not item]
+    opts, idx = shuffled(rng, meaning(item), others, show=lambda o: o)
+    question = f"🔁 Review: what does «{tr(shown)}» mean?"
+    expl = f"{tr(shown)} = {meaning(item)}. {item['example']['el']}"
     return question, opts, idx, expl
 
 

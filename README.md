@@ -44,4 +44,5 @@ That's it. From now on it runs by itself every morning.
 
 - GitHub sometimes starts scheduled jobs 5-15 minutes late, so the lesson may come at 8:05-8:15.
 - There are 61 verbs and 77 words. When the list ends, it starts again from the beginning, so you keep repeating.
+- Every Greek word, verb form and sentence comes with a Russian-letter pronunciation in [brackets] (see `translit.py`).
 - To try a lesson on your computer without sending it: `python bot.py preview 10`.
