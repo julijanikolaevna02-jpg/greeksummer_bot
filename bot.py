@@ -22,7 +22,7 @@ Usage:
 Settings (environment variables / GitHub secrets):
   TELEGRAM_BOT_TOKEN   the token from BotFather (keep it secret!)
   TELEGRAM_CHAT_ID     your chat id (run `python bot.py chatid` to find it)
-  START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-11-30)
+  START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-11-29)
   STUDENT_NAME         name used in the greeting (optional)
 """
 import datetime as dt
@@ -54,7 +54,7 @@ def cut(text, limit):
 
 
 def lesson_number(today=None):
-    start = dt.date.fromisoformat(os.environ.get("START_DATE") or "2026-11-30")
+    start = dt.date.fromisoformat(os.environ.get("START_DATE") or "2026-11-29")
     today = today or dt.datetime.now(TZ).date()
     return max(0, (today - start).days)
 

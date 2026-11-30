@@ -2,7 +2,7 @@ name: Daily Greek lesson
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # 05:00 UTC = 08:00 in Istanbul (GitHub can start a few minutes late)
+    - cron: "40 4 * * *"  # 04:40 UTC = 07:40 Istanbul; GitHub usually starts scheduled runs 15-60 min late, so it arrives around 8:00
   workflow_dispatch:      # lets you press "Run workflow" by hand
     inputs:
       action:
