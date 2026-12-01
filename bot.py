@@ -47,6 +47,8 @@ GENDER_NAME = {"m": "masculine (ο)", "f": "feminine (η)", "n": "neuter (το)"
 VOCAB = json.loads((HERE / "vocab.json").read_text(encoding="utf-8"))
 VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
 NUMBERS = VOCAB.get("numbers", [])
+TEXTS = VOCAB.get("texts", [])
+TEXT_WORDS = [w for t in TEXTS for g in t["groups"] for w in g["words"]]
 
 
 def e(text):
@@ -204,6 +206,27 @@ def numbers_lesson(seed):
     return [numbers_card()], [number_quiz(rng, "read"), number_quiz(rng, "say"), number_quiz(rng, "read")]
 
 
+def text_cards(t):
+    lines = [f"📚 <b>NEW WORDS: {e(t['title'])}</b>"]
+    for g in t["groups"]:
+        lines.append(f"\n<b>{e(g['name'])}</b>")
+        lines += [f"• {e(el)} [{e(ru(el))}] — {e(en)}" for el, en in g["words"]]
+    story = (f"📖 <b>THE TEXT</b>\n\n{e(t['el'])}\n\n<i>[{e(ru(t['el']))}]</i>\n\n"
+             f"<tg-spoiler>{e(t['en'])}</tg-spoiler>")
+    return ["\n".join(lines), story]
+
+
+def text_word_quiz(rng):
+    el, en = rng.choice(TEXT_WORDS)
+    opts, idx = shuffled(rng, en, [x[1] for x in TEXT_WORDS], show=lambda o: o)
+    return f"📚 What does «{tr(el)}» mean?", opts, idx, f"{tr(el)} = {en}"
+
+
+def text_lesson(seed):
+    rng = random.Random(seed)
+    return text_cards(TEXTS[-1]), [text_word_quiz(rng) for _ in range(4)]
+
+
 def build_lesson(n):
     rng = random.Random(n)
     v, w = VERBS[n % len(VERBS)], WORDS[n % len(WORDS)]
@@ -214,6 +237,8 @@ def build_lesson(n):
         quizzes.append(r)
     if NUMBERS and n % 3 == 0:  # every third day: a numbers review
         quizzes.append(number_quiz(rng))
+    if TEXT_WORDS and n % 3 != 0:  # other days: a word from the textbook texts
+        quizzes.append(text_word_quiz(rng))
     return messages, quizzes
 
 
@@ -280,6 +305,9 @@ if __name__ == "__main__":
     elif cmd == "numbers":
         send(0, numbers_lesson(lesson_number()))
         print("Sent the numbers lesson")
+    elif cmd == "text":
+        send(0, text_lesson(lesson_number()))
+        print("Sent the text lesson")
     elif cmd == "chatid":
         chatid()
     else:

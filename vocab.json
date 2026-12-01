@@ -1647,6 +1647,60 @@
     "person": 1,
     "answer": "περιμένεις"
    }
+  },
+  {
+   "id": "v62",
+   "unit": 5,
+   "lemma": "αγοράζω",
+   "type": "Type A (-ω)",
+   "english": "to buy",
+   "forms": [
+    "αγοράζω",
+    "αγοράζεις",
+    "αγοράζει",
+    "αγοράζουμε",
+    "αγοράζετε",
+    "αγοράζουν"
+   ],
+   "etymology": "From αγορά 'market, gathering place' (Ancient ἀγοράζω 'to be at the agora, to buy'). The Ancient Agora of Athens was the city's market. English 'agoraphobia'.",
+   "explanation": "Αγοράζω φαγητό από έξω = I buy takeaway food. Opposite: πουλάω (to sell).",
+   "example": {
+    "el": "Στη λαϊκή αγοράζουμε φρέσκα φρούτα και λαχανικά.",
+    "en": "At the street market we buy fresh fruit and vegetables."
+   },
+   "quiz": {
+    "el": "Η μαμά ___ ψωμί από τον φούρνο κάθε πρωί.",
+    "en": "Mum buys bread from the bakery every morning.",
+    "person": 2,
+    "answer": "αγοράζει"
+   }
+  },
+  {
+   "id": "v63",
+   "unit": 5,
+   "lemma": "επιστρέφω",
+   "type": "Type A (-ω)",
+   "english": "to return, to come back",
+   "forms": [
+    "επιστρέφω",
+    "επιστρέφεις",
+    "επιστρέφει",
+    "επιστρέφουμε",
+    "επιστρέφετε",
+    "επιστρέφουν"
+   ],
+   "etymology": "Ancient ἐπιστρέφω 'to turn back' (ἐπί + στρέφω 'to turn'). Same root as English 'catastrophe' (κατά + στρέφω, 'an overturning').",
+   "explanation": "Same meaning as γυρίζω, a little more formal. Επιστρέφω στο σπίτι = I come back home.",
+   "example": {
+    "el": "Τον Σεπτέμβριο επιστρέφουμε από τα νησιά στην Αθήνα.",
+    "en": "In September we come back from the islands to Athens."
+   },
+   "quiz": {
+    "el": "Ο Αχιλλέας ___ στο σπίτι του στις τέσσερις.",
+    "en": "Achilleas comes back home at four.",
+    "person": 2,
+    "answer": "επιστρέφει"
+   }
   }
  ],
  "words": [
@@ -3205,5 +3259,228 @@
    "είκοσι",
    ""
   ]
+ ],
+ "texts": [
+  {
+   "id": "t1",
+   "unit": 5,
+   "title": "Ο Αχιλλέας — the daily routine (unit 5)",
+   "el": "Ο Αχιλλέας είναι δημοσιογράφος. Από Δευτέρα ώς Παρασκευή ξυπνάει γύρω στις 6:30 και βλέπει στο ίντερνετ τα νέα. Μετά από μια ώρα πάει στο γραφείο του. Πάντα γύρω στις 10:00 κάνει ένα διάλειμμα για καφέ και τσιγάρο. Επιστρέφει στο σπίτι του στις 4:00. Τις περισσότερες φορές αγοράζει φαγητό από έξω. Καμιά φορά το μεσημέρι κοιμάται. Μερικές φορές το απόγευμα πάει στο γυμναστήριο ή για καφέ με τους φίλους του. Το βράδυ βλέπει τηλεόραση ή ακούει μουσική. Μερικές φορές δουλεύει και το σαββατοκύριακο. Συχνά, την Κυριακή πηγαίνει στους γονείς του και τρώνε όλοι μαζί. Κάθε Παρασκευή και Σάββατο βγαίνει έξω μέχρι αργά. Πηγαίνει στο σινεμά ή για ποτό και χορό. Σπάνια κάνει πάρτι στο σπίτι του. Δεν κοιμάται ποτέ πριν τη 1:00.",
+   "en": "Achilleas is a journalist. From Monday to Friday he wakes up at about 6:30 and reads the news on the internet. An hour later he goes to his office. Always at about 10:00 he takes a break for coffee and a cigarette. He comes back home at 4:00. Most of the time he buys takeaway food. Once in a while he sleeps at midday. Sometimes in the afternoon he goes to the gym or for coffee with his friends. In the evening he watches TV or listens to music. Sometimes he works at the weekend too. Often on Sunday he goes to his parents' and they all eat together. Every Friday and Saturday he goes out until late. He goes to the cinema or for a drink and dancing. He rarely has a party at home. He never goes to bed before 1:00.",
+   "groups": [
+    {
+     "name": "Verbs",
+     "words": [
+      [
+       "ξυπνάει (ξυπνάω)",
+       "wakes up"
+      ],
+      [
+       "βλέπει (βλέπω) τα νέα",
+       "reads / watches the news"
+      ],
+      [
+       "πάει (πάω)",
+       "goes"
+      ],
+      [
+       "κάνει διάλειμμα",
+       "takes a break"
+      ],
+      [
+       "επιστρέφει (επιστρέφω)",
+       "comes back, returns"
+      ],
+      [
+       "αγοράζει (αγοράζω)",
+       "buys"
+      ],
+      [
+       "κοιμάται (κοιμάμαι)",
+       "sleeps"
+      ],
+      [
+       "δουλεύει (δουλεύω)",
+       "works"
+      ],
+      [
+       "τρώνε (τρώω)",
+       "they eat"
+      ],
+      [
+       "βγαίνει έξω (βγαίνω)",
+       "goes out"
+      ],
+      [
+       "ακούει μουσική (ακούω)",
+       "listens to music"
+      ],
+      [
+       "κάνει πάρτι",
+       "has a party"
+      ]
+     ]
+    },
+    {
+     "name": "Nouns",
+     "words": [
+      [
+       "ο δημοσιογράφος",
+       "journalist"
+      ],
+      [
+       "το ίντερνετ",
+       "the internet"
+      ],
+      [
+       "τα νέα",
+       "the news"
+      ],
+      [
+       "η ώρα",
+       "hour; time"
+      ],
+      [
+       "το γραφείο",
+       "office; desk"
+      ],
+      [
+       "ο καφές",
+       "coffee"
+      ],
+      [
+       "το τσιγάρο",
+       "cigarette"
+      ],
+      [
+       "το φαγητό",
+       "food"
+      ],
+      [
+       "το μεσημέρι",
+       "midday, noon"
+      ],
+      [
+       "το απόγευμα",
+       "afternoon"
+      ],
+      [
+       "το βράδυ",
+       "evening"
+      ],
+      [
+       "ο φίλος / οι φίλοι",
+       "friend / friends"
+      ],
+      [
+       "η τηλεόραση",
+       "television"
+      ],
+      [
+       "η μουσική",
+       "music"
+      ],
+      [
+       "το σαββατοκύριακο",
+       "weekend"
+      ],
+      [
+       "οι γονείς",
+       "parents"
+      ],
+      [
+       "το σινεμά",
+       "cinema"
+      ],
+      [
+       "το ποτό",
+       "a drink"
+      ],
+      [
+       "ο χορός",
+       "dancing, dance"
+      ],
+      [
+       "το πάρτι",
+       "party"
+      ]
+     ]
+    },
+    {
+     "name": "When? How often?",
+     "words": [
+      [
+       "από Δευτέρα ώς Παρασκευή",
+       "from Monday to Friday"
+      ],
+      [
+       "γύρω στις 6:30",
+       "at about 6:30"
+      ],
+      [
+       "μετά από μια ώρα",
+       "an hour later"
+      ],
+      [
+       "πάντα",
+       "always"
+      ],
+      [
+       "τις περισσότερες φορές",
+       "most of the time"
+      ],
+      [
+       "μερικές φορές",
+       "sometimes"
+      ],
+      [
+       "καμιά φορά",
+       "once in a while"
+      ],
+      [
+       "συχνά",
+       "often"
+      ],
+      [
+       "κάθε Παρασκευή",
+       "every Friday"
+      ],
+      [
+       "σπάνια",
+       "rarely"
+      ],
+      [
+       "ποτέ",
+       "never"
+      ],
+      [
+       "μέχρι αργά",
+       "until late"
+      ],
+      [
+       "πριν",
+       "before"
+      ]
+     ]
+    },
+    {
+     "name": "Small words",
+     "words": [
+      [
+       "από έξω",
+       "from outside (takeaway)"
+      ],
+      [
+       "μαζί",
+       "together"
+      ],
+      [
+       "όλοι",
+       "everyone, all"
+      ]
+     ]
+    }
+   ]
+  }
  ]
 }
