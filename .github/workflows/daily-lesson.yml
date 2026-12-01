@@ -8,7 +8,7 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: [send, text, textaudio, numbers, chatid]
+        options: [send, text, textaudio, texttest, numbers, chatid]
         default: send
       lesson:
         description: "Lesson number to send (leave empty for today's lesson)"
@@ -35,6 +35,8 @@ jobs:
         run: |
           if [ "$ACTION" = "chatid" ]; then
             python bot.py chatid
+          elif [ "$ACTION" = "texttest" ]; then
+            python bot.py texttest
           elif [ "$ACTION" = "textaudio" ]; then
             python bot.py textaudio
           elif [ "$ACTION" = "text" ]; then

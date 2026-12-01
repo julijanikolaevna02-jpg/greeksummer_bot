@@ -222,6 +222,30 @@ def text_word_quiz(rng):
     return f"📚 What does «{tr(el)}» mean?", opts, idx, f"{tr(el)} = {en}"
 
 
+def text_test(seed, per_kind=8):
+    """A big mixed test on one text: Greek → meaning, meaning → Greek, and fill in the blank."""
+    rng = random.Random(seed)
+    t = TEXTS[-1]
+    words = t_words = [w for g in t["groups"] for w in g["words"]]
+    picks = rng.sample(t_words, min(len(t_words), per_kind * 2))
+    to_meaning, to_greek = picks[:per_kind], picks[per_kind:]
+    quizzes = []
+    for el, en in to_meaning:
+        opts, idx = shuffled(rng, en, [x[1] for x in words], show=lambda o: o)
+        quizzes.append((f"📚 What does «{tr(el)}» mean?", opts, idx, f"{tr(el)} = {en}"))
+    for el, en in to_greek:
+        opts, idx = shuffled(rng, el, [x[0] for x in words])
+        quizzes.append((f"🇬🇷 How do you say «{en}» in Greek?", opts, idx, f"{en} = {tr(el)}"))
+    for sent, en, ans, wrong in t.get("cloze", []):
+        opts, idx = shuffled(rng, ans, wrong)
+        quizzes.append((f"✍️ Fill in the gap:\n\n{sent}\n({en})", opts, idx,
+                        f"{sent.replace('___', ans)} [{ru(sent.replace('___', ans))}]"))
+    rng.shuffle(quizzes)
+    head = (f"🧠 <b>BIG TEST: {e(t['title'])}</b>\n{len(quizzes)} questions: meanings, Greek words, "
+            "and gaps from the text. Καλή επιτυχία! 🍀")
+    return [head], quizzes
+
+
 def text_lesson(seed):
     rng = random.Random(seed)
     return text_cards(TEXTS[-1]), [text_word_quiz(rng) for _ in range(4)]
@@ -309,7 +333,10 @@ def send(n, lesson=None, voice=None):
         voice = [(lesson_voice_text(n), "🔊 Listen: the verb, the word and both sentences", False)]
     for greek, caption, slow in voice or []:
         send_voice(chat, greek, caption, slow)
+    import time
     for question, opts, idx, expl in quizzes:
+        if len(quizzes) > 5:
+            time.sleep(1.2)
         api("sendPoll", chat_id=chat, question=cut(question, 300),
             options=[{"text": cut(o, 100)} for o in opts],
             type="quiz", correct_option_id=idx, explanation=cut(expl, 200))
@@ -359,6 +386,10 @@ if __name__ == "__main__":
         send_voice(chat, t["el"], "🔊 " + t["title"])
         send_voice(chat, t["el"], "🐢 Slowly / медленно", slow=True)
         print("Sent the text audio")
+    elif cmd == "texttest":
+        import time
+        send(0, text_test(int(time.time())), voice=[])
+        print("Sent the text test")
     elif cmd == "chatid":
         chatid()
     else:
