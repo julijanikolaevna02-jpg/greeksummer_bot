@@ -259,13 +259,69 @@ def api(method, **params):
         sys.exit(f"Telegram error in {method}: {err.read().decode()}")
 
 
-def send(n, lesson=None):
+# ---------- voice (Greek text-to-speech) ----------
+
+def make_voice(greek, slow=False):
+    """Return OGG/Opus bytes of Greek speech, or None if text-to-speech is unavailable."""
+    import subprocess
+    import tempfile
+    try:
+        from gtts import gTTS
+    except ImportError:
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        mp3, ogg = f"{d}/v.mp3", f"{d}/v.ogg"
+        gTTS(greek, lang="el", slow=slow).save(mp3)
+        try:
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-c:a", "libopus", "-b:a", "48k", ogg],
+                           check=True)
+            return Path(ogg).read_bytes()
+        except Exception:
+            return None
+
+
+def send_voice(chat, greek, caption, slow=False):
+    try:
+        audio = make_voice(greek, slow)
+    except Exception as err:  # never let audio problems stop the lesson
+        print("Voice skipped:", err)
+        return
+    if not audio:
+        print("Voice skipped: text-to-speech not available")
+        return
+    token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip().strip('"').removeprefix("bot")
+    boundary = "----greekbot" + str(random.randint(10**8, 10**9))
+    parts = []
+    for k, v in (("chat_id", str(chat)), ("caption", cut(caption, 1024))):
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="voice"; filename="voice.ogg"\r\n'
+                 f"Content-Type: audio/ogg\r\n\r\n".encode() + audio + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode())
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendVoice", data=b"".join(parts),
+                                 headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
+    try:
+        urllib.request.urlopen(req, timeout=60).read()
+    except urllib.error.HTTPError as err:
+        print("Voice not sent:", err.read().decode())
+
+
+def lesson_voice_text(n):
+    v, w = VERBS[n % len(VERBS)], WORDS[n % len(WORDS)]
+    head = w["singular"] if w["kind"] == "noun" else ", ".join(w["forms"].values())
+    return f"{v['lemma']}. {head}. {v['example']['el']} {w['example']['el']}"
+
+
+def send(n, lesson=None, voice=None):
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not chat:
         sys.exit("TELEGRAM_CHAT_ID is not set. Run `python bot.py chatid` first.")
     messages, quizzes = lesson or build_lesson(n)
     for text in messages:
         api("sendMessage", chat_id=chat, text=text, parse_mode="HTML")
+    if voice is None and lesson is None:
+        voice = [(lesson_voice_text(n), "🔊 Listen: the verb, the word and both sentences", False)]
+    for greek, caption, slow in voice or []:
+        send_voice(chat, greek, caption, slow)
     for question, opts, idx, expl in quizzes:
         api("sendPoll", chat_id=chat, question=cut(question, 300),
             options=[{"text": cut(o, 100)} for o in opts],
@@ -306,8 +362,16 @@ if __name__ == "__main__":
         send(0, numbers_lesson(lesson_number()))
         print("Sent the numbers lesson")
     elif cmd == "text":
-        send(0, text_lesson(lesson_number()))
+        t = TEXTS[-1]
+        send(0, text_lesson(lesson_number()), voice=[(t["el"], "🔊 " + t["title"], False),
+                                                      (t["el"], "🐢 Slowly / медленно", True)])
         print("Sent the text lesson")
+    elif cmd == "textaudio":
+        chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+        t = TEXTS[-1]
+        send_voice(chat, t["el"], "🔊 " + t["title"])
+        send_voice(chat, t["el"], "🐢 Slowly / медленно", slow=True)
+        print("Sent the text audio")
     elif cmd == "chatid":
         chatid()
     else:
