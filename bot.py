@@ -262,40 +262,27 @@ def api(method, **params):
 # ---------- voice (Greek text-to-speech) ----------
 
 def make_voice(greek, slow=False):
-    """Return OGG/Opus bytes of Greek speech, or None if text-to-speech is unavailable."""
-    import subprocess
-    import tempfile
-    try:
-        from gtts import gTTS
-    except ImportError:
-        return None
-    with tempfile.TemporaryDirectory() as d:
-        mp3, ogg = f"{d}/v.mp3", f"{d}/v.ogg"
-        gTTS(greek, lang="el", slow=slow).save(mp3)
-        try:
-            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, "-c:a", "libopus", "-b:a", "48k", ogg],
-                           check=True)
-            return Path(ogg).read_bytes()
-        except Exception:
-            return None
+    """Return MP3 bytes of Greek speech (Google text-to-speech via gTTS)."""
+    import io
+    from gtts import gTTS
+    buf = io.BytesIO()
+    gTTS(greek, lang="el", slow=slow).write_to_fp(buf)
+    return buf.getvalue()
 
 
 def send_voice(chat, greek, caption, slow=False):
     try:
         audio = make_voice(greek, slow)
     except Exception as err:  # never let audio problems stop the lesson
-        print("Voice skipped:", err)
-        return
-    if not audio:
-        print("Voice skipped: text-to-speech not available")
+        print("Voice skipped:", repr(err))
         return
     token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip().strip('"').removeprefix("bot")
     boundary = "----greekbot" + str(random.randint(10**8, 10**9))
     parts = []
     for k, v in (("chat_id", str(chat)), ("caption", cut(caption, 1024))):
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="voice"; filename="voice.ogg"\r\n'
-                 f"Content-Type: audio/ogg\r\n\r\n".encode() + audio + b"\r\n")
+    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="voice"; filename="voice.mp3"\r\n'
+                 f"Content-Type: audio/mpeg\r\n\r\n".encode() + audio + b"\r\n")
     parts.append(f"--{boundary}--\r\n".encode())
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendVoice", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"})
