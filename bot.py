@@ -46,6 +46,7 @@ GENDER_NAME = {"m": "masculine (ο)", "f": "feminine (η)", "n": "neuter (το)"
 
 VOCAB = json.loads((HERE / "vocab.json").read_text(encoding="utf-8"))
 VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
+NUMBERS = VOCAB.get("numbers", [])
 
 
 def e(text):
@@ -173,6 +174,36 @@ def review_quiz(n, rng):
     return question, opts, idx, expl
 
 
+def numbers_card():
+    rows = []
+    for num, word, alt in NUMBERS:
+        extra = f"  (или {alt} [{ru(alt)}])" if alt else ""
+        rows.append(f"<b>{num}</b>  {e(word)} [{e(ru(word))}]{e(extra)}")
+    return (
+        "🔢 <b>NUMBERS 11–20</b>\n\n" + "\n".join(rows) + "\n\n"
+        "💡 11 and 12 are special words. From 13 to 19 it's simply δέκα (10) + the number: "
+        "δεκα-τρία (10+3), δεκα-πέντε (10+5), δεκα-οχτώ (10+8)…\n\n"
+        "🇬🇷 Το λεωφορείο 15 πάει στο Σύνταγμα.\n"
+        f"<i>[{e(ru('Το λεωφορείο δεκαπέντε πάει στο Σύνταγμα.'))}]</i>\n"
+        "<tg-spoiler>Bus 15 goes to Syntagma.</tg-spoiler>"
+    )
+
+
+def number_quiz(rng, kind=None):
+    num, word, _ = rng.choice(NUMBERS)
+    kind = kind or rng.choice(["read", "say"])
+    if kind == "read":
+        opts, idx = shuffled(rng, str(num), [str(x[0]) for x in NUMBERS], show=lambda o: o)
+        return f"🔢 Which number is «{tr(word)}»?", opts, idx, f"{tr(word)} = {num}"
+    opts, idx = shuffled(rng, word, [x[1] for x in NUMBERS])
+    return f"🔢 How do you say {num} in Greek?", opts, idx, f"{num} = {tr(word)}"
+
+
+def numbers_lesson(seed):
+    rng = random.Random(seed)
+    return [numbers_card()], [number_quiz(rng, "read"), number_quiz(rng, "say"), number_quiz(rng, "read")]
+
+
 def build_lesson(n):
     rng = random.Random(n)
     v, w = VERBS[n % len(VERBS)], WORDS[n % len(WORDS)]
@@ -181,6 +212,8 @@ def build_lesson(n):
     r = review_quiz(n, rng)
     if r:
         quizzes.append(r)
+    if NUMBERS and n % 3 == 0:  # every third day: a numbers review
+        quizzes.append(number_quiz(rng))
     return messages, quizzes
 
 
@@ -201,11 +234,11 @@ def api(method, **params):
         sys.exit(f"Telegram error in {method}: {err.read().decode()}")
 
 
-def send(n):
+def send(n, lesson=None):
     chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not chat:
         sys.exit("TELEGRAM_CHAT_ID is not set. Run `python bot.py chatid` first.")
-    messages, quizzes = build_lesson(n)
+    messages, quizzes = lesson or build_lesson(n)
     for text in messages:
         api("sendMessage", chat_id=chat, text=text, parse_mode="HTML")
     for question, opts, idx, expl in quizzes:
@@ -244,6 +277,9 @@ if __name__ == "__main__":
         send(arg if arg is not None else lesson_number())
     elif cmd == "preview":
         preview(arg if arg is not None else lesson_number())
+    elif cmd == "numbers":
+        send(0, numbers_lesson(lesson_number()))
+        print("Sent the numbers lesson")
     elif cmd == "chatid":
         chatid()
     else:
