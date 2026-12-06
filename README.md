@@ -9,7 +9,13 @@ Every morning at 8:00 (Istanbul time) the bot sends you on Telegram:
 5. **Quiz:** pick the right article (ο / η / το), the plural, or the adjective ending
 6. **Review quiz:** a word from a few days ago, so old words come back
 
-All the words come from *Ταξίδι στην Ελλάδα 1*, units 1-5. See `VOCABULARY.md` for the full list.
+Every evening at about 18:00 it also sends a **test of the day: 50 quiz questions** on the words of
+lessons 1-6 (`quiz_words.json`, 792 words): 35 new words and 15 for review, half "what does this Greek
+word mean?" and half "how do you say this in Greek?". The wrong answers come from the same topic, so it is
+not too easy. All 792 words go round in about 23 days, then it starts again in a new order of questions.
+To get a test right now: *Actions → Daily Greek lesson → Run workflow*, action `quiz`.
+
+All the words of the morning lesson come from *Ταξίδι στην Ελλάδα 1*, units 1-5. See `VOCABULARY.md` for the full list.
 To add or fix words, edit `vocab.json`.
 
 ## Files
@@ -19,6 +25,7 @@ To add or fix words, edit `vocab.json`.
 | `bot.py` | The bot. Plain Python, no extra packages needed. |
 | `vocab.json` | All verbs and words with etymology, examples and quiz sentences. |
 | `VOCABULARY.md` | The same list, easy to read. |
+| `quiz_words.json` | The 792 words of lessons 1-6 (Greek, pronunciation, Russian, lesson, topic) for the daily test. |
 | `.github/workflows/daily-lesson.yml` | The alarm clock: runs the bot every day at 05:00 UTC = 08:00 Istanbul. |
 
 ## Setup (about 15 minutes, free)

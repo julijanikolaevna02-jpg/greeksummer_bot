@@ -3,15 +3,16 @@ name: Daily Greek lesson
 on:
   schedule:
     - cron: "40 4 * * *"  # 04:40 UTC = 07:40 Istanbul; GitHub usually starts scheduled runs 15-60 min late, so it arrives around 8:00
+    - cron: "40 14 * * *" # 14:40 UTC = 17:40 Istanbul: the daily 50-question test, arrives around 18:00
   workflow_dispatch:      # lets you press "Run workflow" by hand
     inputs:
       action:
         description: "What to do"
         type: choice
-        options: [send, text, textaudio, texttest, numbers, chatid]
+        options: [send, quiz, text, textaudio, texttest, numbers, chatid]
         default: send
       lesson:
-        description: "Lesson number to send (leave empty for today's lesson)"
+        description: "Lesson (or test day) number to send (leave empty for today's)"
         required: false
 
 jobs:
@@ -30,11 +31,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '459054269' }}
           START_DATE: ${{ vars.START_DATE }}
           STUDENT_NAME: ${{ vars.STUDENT_NAME || 'Julija' }}
-          ACTION: ${{ inputs.action || 'send' }}
+          QUIZ_START_DATE: ${{ vars.QUIZ_START_DATE }}
+          ACTION: ${{ inputs.action || (github.event.schedule == '40 14 * * *' && 'quiz' || 'send') }}
           LESSON: ${{ inputs.lesson }}
         run: |
           if [ "$ACTION" = "chatid" ]; then
             python bot.py chatid
+          elif [ "$ACTION" = "quiz" ]; then
+            python bot.py quiz $LESSON
           elif [ "$ACTION" = "texttest" ]; then
             python bot.py texttest
           elif [ "$ACTION" = "textaudio" ]; then

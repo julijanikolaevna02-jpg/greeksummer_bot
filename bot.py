@@ -17,6 +17,8 @@ Usage:
   python bot.py send            send today's lesson (used by the daily schedule)
   python bot.py send 5          send lesson number 5 (for testing)
   python bot.py preview [N]     print a lesson in the terminal, sends nothing
+  python bot.py quiz [N]        send the daily 50-question test on the lessons 1-6 words
+  python bot.py quizpreview [N] print that test in the terminal, sends nothing
   python bot.py chatid          show the chat id of whoever wrote to the bot
 
 Settings (environment variables / GitHub secrets):
@@ -24,6 +26,7 @@ Settings (environment variables / GitHub secrets):
   TELEGRAM_CHAT_ID     your chat id (run `python bot.py chatid` to find it)
   START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-11-29)
   STUDENT_NAME         name used in the greeting (optional)
+  QUIZ_START_DATE      first day of the 50-question test, YYYY-MM-DD (optional, default 2026-12-07)
 """
 import datetime as dt
 import html
@@ -49,6 +52,8 @@ VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
 NUMBERS = VOCAB.get("numbers", [])
 TEXTS = VOCAB.get("texts", [])
 TEXT_WORDS = [w for t in TEXTS for g in t["groups"] for w in g["words"]]
+QUIZ_FILE = HERE / "quiz_words.json"
+QUIZ_WORDS = json.loads(QUIZ_FILE.read_text(encoding="utf-8"))["words"] if QUIZ_FILE.exists() else []
 
 
 def e(text):
@@ -68,8 +73,8 @@ def cut(text, limit):
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
-def lesson_number(today=None):
-    start = dt.date.fromisoformat(os.environ.get("START_DATE") or "2026-11-29")
+def lesson_number(today=None, var="START_DATE", default="2026-11-29"):
+    start = dt.date.fromisoformat(os.environ.get(var) or default)
     today = today or dt.datetime.now(TZ).date()
     return max(0, (today - start).days)
 
@@ -246,6 +251,57 @@ def text_test(seed, per_kind=8):
     return [head], quizzes
 
 
+# ---------- daily 50-question test on the lessons 1-6 words ----------
+
+def quiz_word_label(w):
+    full = f"{w['el']} [{w['pron']}]"
+    return full if len(full) <= 100 else w["el"]  # Telegram answers are at most 100 characters
+
+
+def quiz_word_question(w, rng, to_greek):
+    """One question on a lessons 1-6 word; wrong answers come from the same topic."""
+    pool = [x for x in QUIZ_WORDS if x["topic"] == w["topic"] and x["ru"] != w["ru"] and x["el"] != w["el"]]
+    if len(pool) < 3:
+        pool = [x for x in QUIZ_WORDS if x["ru"] != w["ru"] and x["el"] != w["el"]]
+    wrong = rng.sample(pool, 3)
+    opts = [w] + wrong
+    rng.shuffle(opts)
+    idx = opts.index(w)
+    expl = f"{quiz_word_label(w)} = {w['ru']} · урок {w['lesson']}"
+    if to_greek:
+        return (f"🇬🇷 Как по-гречески «{w['ru']}»?", [quiz_word_label(x) for x in opts], idx, expl)
+    return (f"📚 Что значит «{w['el']}» [{w['pron']}]?", [x["ru"] for x in opts], idx, expl)
+
+
+def daily_quiz(n, total=50, new=35):
+    """Day n: the next `new` words of the list (all 792 words go round in about 23 days),
+    plus random review words from the ones already covered, half Greek→Russian, half Russian→Greek."""
+    order = QUIZ_WORDS[:]
+    random.Random(2026).shuffle(order)  # same fixed order every day
+    count = len(order)
+    start = (n * new) % count
+    fresh = [order[(start + i) % count] for i in range(new)]
+    rng = random.Random(n * 7919)
+    seen = order[:start] if n * new < count else [w for w in order if w not in fresh]
+    review = rng.sample(seen, min(total - new, len(seen)))
+    if len(fresh) + len(review) < total:  # first day: nothing to review yet
+        rest = [w for w in order if w not in fresh]
+        review = rng.sample(rest, total - len(fresh))
+    words = fresh + review
+    rng.shuffle(words)
+    quizzes = [quiz_word_question(w, rng, to_greek=i % 2 == 1) for i, w in enumerate(words)]
+    covered = min(count, n * new + new)
+    head = (f"🧠 <b>ТЕСТ ДНЯ: {len(quizzes)} вопросов</b>\n"
+            f"Слова уроков 1–6 · {new} новых и {len(quizzes) - new} на повторение.\n"
+            f"Пройдено слов: {covered} из {count}. Καλή επιτυχία! 🍀")
+    return [head], quizzes
+
+
+def quiz_day():
+    """Day number of the 50-question test, counted from QUIZ_START_DATE (day 1 = 7 December 2026)."""
+    return lesson_number(var="QUIZ_START_DATE", default="2026-12-07")
+
+
 def text_lesson(seed):
     rng = random.Random(seed)
     return text_cards(TEXTS[-1]), [text_word_quiz(rng) for _ in range(4)]
@@ -390,6 +446,13 @@ if __name__ == "__main__":
         import time
         send(0, text_test(int(time.time())), voice=[])
         print("Sent the text test")
+    elif cmd == "quiz":
+        n = arg if arg is not None else quiz_day()
+        send(n, daily_quiz(n), voice=[])
+        print(f"Sent the daily test, day {n + 1}")
+    elif cmd == "quizpreview":
+        for question, opts, idx, expl in daily_quiz(arg if arg is not None else quiz_day())[1]:
+            print(question, "|", " / ".join(("✅" if i == idx else "") + o for i, o in enumerate(opts)))
     elif cmd == "chatid":
         chatid()
     else:
