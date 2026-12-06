@@ -19,6 +19,7 @@ Usage:
   python bot.py preview [N]     print a lesson in the terminal, sends nothing
   python bot.py quiz [N]        send the daily 50-question test on the lessons 1-6 words
   python bot.py quizpreview [N] print that test in the terminal, sends nothing
+  python bot.py recheck         send again every quiz answered wrong since the last check
   python bot.py chatid          show the chat id of whoever wrote to the bot
 
 Settings (environment variables / GitHub secrets):
@@ -410,6 +411,45 @@ def send(n, lesson=None, voice=None):
     print(f"Sent lesson {n + 1}: {VERBS[n % len(VERBS)]['lemma']} / {WORDS[n % len(WORDS)].get('singular', '')}")
 
 
+RETRY_MARK = "🔁 Ещё раз: "
+
+
+def recheck():
+    """Send again every quiz question answered wrong since the last check.
+
+    Telegram tells the bot the state of each quiz it sent (which answer got the vote) through
+    getUpdates, so no database is needed. A question sent again is a new quiz, so if it is answered
+    wrong again it comes back at the next check, until the answer is right."""
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    res = api("getUpdates", allowed_updates=["message", "poll"], timeout=0)
+    updates = res.get("result", [])
+    wrong, seen = [], set()
+    for u in updates:
+        poll = u.get("poll")
+        if not poll or poll.get("type") != "quiz" or poll["id"] in seen or poll.get("total_voter_count", 0) == 0:
+            continue
+        seen.add(poll["id"])
+        correct = poll.get("correct_option_id")
+        if correct is not None and poll["options"][correct]["voter_count"] == 0:
+            wrong.append(poll)
+    import time
+    for poll in wrong:
+        question = poll["question"]
+        question = question if question.startswith(RETRY_MARK) else RETRY_MARK + question
+        texts = [o["text"] for o in poll["options"]]
+        answer = texts[poll["correct_option_id"]]
+        random.shuffle(texts)  # new order, so the place of the answer can't be remembered
+        params = dict(chat_id=chat, question=cut(question, 300), options=[{"text": t} for t in texts],
+                      type="quiz", correct_option_id=texts.index(answer))
+        if poll.get("explanation"):
+            params["explanation"] = cut(poll["explanation"], 200)
+        api("sendPoll", **params)
+        time.sleep(1.2)
+    if updates:  # mark these updates as handled, so they are not checked twice
+        api("getUpdates", offset=updates[-1]["update_id"] + 1, timeout=0)
+    print(f"Checked {len(seen)} answered quizzes, sent again {len(wrong)} answered wrong")
+
+
 def preview(n):
     import re
     messages, quizzes = build_lesson(n)
@@ -464,6 +504,8 @@ if __name__ == "__main__":
     elif cmd == "quizpreview":
         for question, opts, idx, expl in daily_quiz(arg if arg is not None else quiz_day())[1]:
             print(question, "|", " / ".join(("✅" if i == idx else "") + o for i, o in enumerate(opts)))
+    elif cmd == "recheck":
+        recheck()
     elif cmd == "chatid":
         chatid()
     else:
