@@ -17,6 +17,10 @@ Usage:
   python bot.py send            send today's lesson (used by the daily schedule)
   python bot.py send 5          send lesson number 5 (for testing)
   python bot.py preview [N]     print a lesson in the terminal, sends nothing
+  python bot.py quiz [N]        send the daily 50-question test on the lessons 1-6 words
+  python bot.py quizpreview [N] print that test in the terminal, sends nothing
+  python bot.py song            send the song words and a test on all of them
+  python bot.py recheck         send again every quiz answered wrong since the last check
   python bot.py chatid          show the chat id of whoever wrote to the bot
 
 Settings (environment variables / GitHub secrets):
@@ -24,6 +28,7 @@ Settings (environment variables / GitHub secrets):
   TELEGRAM_CHAT_ID     your chat id (run `python bot.py chatid` to find it)
   START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-11-29)
   STUDENT_NAME         name used in the greeting (optional)
+  QUIZ_START_DATE      first day of the 50-question test, YYYY-MM-DD (optional, default 2026-12-06)
 """
 import datetime as dt
 import html
@@ -49,6 +54,8 @@ VERBS, WORDS = VOCAB["verbs"], VOCAB["words"]
 NUMBERS = VOCAB.get("numbers", [])
 TEXTS = VOCAB.get("texts", [])
 TEXT_WORDS = [w for t in TEXTS for g in t["groups"] for w in g["words"]]
+QUIZ_FILE = HERE / "quiz_words.json"
+QUIZ_WORDS = json.loads(QUIZ_FILE.read_text(encoding="utf-8"))["words"] if QUIZ_FILE.exists() else []
 
 
 def e(text):
@@ -68,8 +75,8 @@ def cut(text, limit):
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
-def lesson_number(today=None):
-    start = dt.date.fromisoformat(os.environ.get("START_DATE") or "2026-11-29")
+def lesson_number(today=None, var="START_DATE", default="2026-11-29"):
+    start = dt.date.fromisoformat(os.environ.get(var) or default)
     today = today or dt.datetime.now(TZ).date()
     return max(0, (today - start).days)
 
@@ -246,6 +253,78 @@ def text_test(seed, per_kind=8):
     return [head], quizzes
 
 
+# ---------- daily 50-question test on the lessons 1-6 words ----------
+
+def quiz_word_label(w):
+    full = f"{w['el']} [{w['pron']}]"
+    return full if len(full) <= 100 else w["el"]  # Telegram answers are at most 100 characters
+
+
+def quiz_word_question(w, rng, to_greek):
+    """One question on a lessons 1-6 word; wrong answers come from the same topic."""
+    pool = [x for x in QUIZ_WORDS if x["topic"] == w["topic"] and x["ru"] != w["ru"] and x["el"] != w["el"]]
+    if len(pool) < 3:
+        pool = [x for x in QUIZ_WORDS if x["ru"] != w["ru"] and x["el"] != w["el"]]
+    wrong = rng.sample(pool, 3)
+    opts = [w] + wrong
+    rng.shuffle(opts)
+    idx = opts.index(w)
+    where = f"урок {w['lesson']}" if w.get("lesson") else w["topic"]
+    expl = f"{quiz_word_label(w)} = {w['ru']} · {where}"
+    if to_greek:
+        return (f"🇬🇷 Как по-гречески «{w['ru']}»?", [quiz_word_label(x) for x in opts], idx, expl)
+    return (f"📚 Что значит «{w['el']}» [{w['pron']}]?", [x["ru"] for x in opts], idx, expl)
+
+
+def song_words():
+    return [w for w in QUIZ_WORDS if w.get("focus")]
+
+
+def daily_quiz(n, total=50, new=20, focus_count=20):
+    """Day n: `focus_count` questions on the words in focus (the song), then the next `new` words of
+    lessons 1-6 in a fixed order (they all go round), plus review words from the ones already covered.
+    Half the questions are Greek→Russian, half Russian→Greek."""
+    rng = random.Random(n * 7919)
+    focus = song_words()
+    focus_picks = rng.sample(focus, min(focus_count, len(focus)))
+    order = [w for w in QUIZ_WORDS if not w.get("focus")]
+    random.Random(2026).shuffle(order)  # same fixed order every day
+    count = len(order)
+    new = min(new, total - len(focus_picks))
+    start = (n * new) % count
+    fresh = [order[(start + i) % count] for i in range(new)]
+    seen = order[:start] if n * new < count else [w for w in order if w not in fresh]
+    if len(seen) < total - new - len(focus_picks):  # first days: not much to review yet
+        seen = [w for w in order if w not in fresh]
+    review = rng.sample(seen, total - new - len(focus_picks))
+    words = focus_picks + fresh + review
+    rng.shuffle(words)
+    quizzes = [quiz_word_question(w, rng, to_greek=i % 2 == 1) for i, w in enumerate(words)]
+    covered = min(count, n * new + new)
+    song = f"{len(focus_picks)} из песни «Ψυχεδέλεια», " if focus_picks else ""
+    head = (f"🧠 <b>ТЕСТ ДНЯ: {len(quizzes)} вопросов</b>\n"
+            f"{song}{new} новых слов уроков 1–6 и {len(review)} на повторение.\n"
+            f"Пройдено слов уроков 1–6: {covered} из {count}. Καλή επιτυχία! 🍀")
+    return [head], quizzes
+
+
+def song_lesson(seed):
+    """All the song words as a list, then a quiz on every one of them."""
+    rng = random.Random(seed)
+    words = song_words()
+    lines = [f"🎵 <b>СЛОВА ИЗ ПЕСНИ «Ψυχεδέλεια»</b>\n"]
+    lines += [f"• <b>{e(w['el'])}</b> [{e(w['pron'])}] — {e(w['ru'])}" for w in words]
+    picks = words[:]
+    rng.shuffle(picks)
+    quizzes = [quiz_word_question(w, rng, to_greek=i % 2 == 1) for i, w in enumerate(picks)]
+    return ["\n".join(lines)], quizzes
+
+
+def quiz_day():
+    """Day number of the 50-question test, counted from QUIZ_START_DATE (day 1 = 6 December 2026)."""
+    return lesson_number(var="QUIZ_START_DATE", default="2026-12-06")
+
+
 def text_lesson(seed):
     rng = random.Random(seed)
     return text_cards(TEXTS[-1]), [text_word_quiz(rng) for _ in range(4)]
@@ -276,11 +355,22 @@ def api(method, **params):
         {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in params.items()}
     ).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as err:
-        sys.exit(f"Telegram error in {method}: {err.read().decode()}")
+    import time
+    for attempt in range(5):  # a long test sends many messages: retry short network hiccups
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as err:
+            body = err.read().decode()
+            if err.code == 429 and attempt < 4:  # too many messages: wait as Telegram asks
+                time.sleep(json.loads(body).get("parameters", {}).get("retry_after", 5) + 1)
+                continue
+            sys.exit(f"Telegram error in {method}: {body}")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as err:
+            if attempt == 4:
+                raise
+            print(f"Network problem in {method} ({err}), retrying…")
+            time.sleep(3 * (attempt + 1))
 
 
 # ---------- voice (Greek text-to-speech) ----------
@@ -343,6 +433,48 @@ def send(n, lesson=None, voice=None):
     print(f"Sent lesson {n + 1}: {VERBS[n % len(VERBS)]['lemma']} / {WORDS[n % len(WORDS)].get('singular', '')}")
 
 
+RETRY_MARK = "🔁 Ещё раз: "
+
+
+def recheck():
+    """Send again every quiz question answered wrong since the last check.
+
+    Telegram tells the bot the state of each quiz it sent (which answer got the vote) through
+    getUpdates, so no database is needed. A question sent again is a new quiz, so if it is answered
+    wrong again it comes back at the next check, until the answer is right."""
+    chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+    res = api("getUpdates", allowed_updates=["message", "poll"], timeout=0)
+    updates = res.get("result", [])
+    wrong, seen = [], set()
+    for u in updates:
+        poll = u.get("poll")
+        if not poll or poll.get("type") != "quiz" or poll["id"] in seen or poll.get("total_voter_count", 0) == 0:
+            continue
+        seen.add(poll["id"])
+        correct = poll.get("correct_option_id")
+        if correct is not None and poll["options"][correct]["voter_count"] == 0:
+            wrong.append(poll)
+            chosen = [o["text"] for o in poll["options"] if o["voter_count"]]
+            print("WRONG:", poll["question"].replace("\n", " "), "| chose:", ", ".join(chosen),
+                  "| right:", poll["options"][correct]["text"])
+    import time
+    for poll in wrong:
+        question = poll["question"]
+        question = question if question.startswith(RETRY_MARK) else RETRY_MARK + question
+        texts = [o["text"] for o in poll["options"]]
+        answer = texts[poll["correct_option_id"]]
+        random.shuffle(texts)  # new order, so the place of the answer can't be remembered
+        params = dict(chat_id=chat, question=cut(question, 300), options=[{"text": t} for t in texts],
+                      type="quiz", correct_option_id=texts.index(answer))
+        if poll.get("explanation"):
+            params["explanation"] = cut(poll["explanation"], 200)
+        api("sendPoll", **params)
+        time.sleep(1.2)
+    if updates:  # mark these updates as handled, so they are not checked twice
+        api("getUpdates", offset=updates[-1]["update_id"] + 1, timeout=0)
+    print(f"Checked {len(seen)} answered quizzes, sent again {len(wrong)} answered wrong")
+
+
 def preview(n):
     import re
     messages, quizzes = build_lesson(n)
@@ -390,6 +522,18 @@ if __name__ == "__main__":
         import time
         send(0, text_test(int(time.time())), voice=[])
         print("Sent the text test")
+    elif cmd == "quiz":
+        n = arg if arg is not None else quiz_day()
+        send(n, daily_quiz(n), voice=[])
+        print(f"Sent the daily test, day {n + 1}")
+    elif cmd == "quizpreview":
+        for question, opts, idx, expl in daily_quiz(arg if arg is not None else quiz_day())[1]:
+            print(question, "|", " / ".join(("✅" if i == idx else "") + o for i, o in enumerate(opts)))
+    elif cmd == "song":
+        send(0, song_lesson(int(dt.datetime.now().timestamp())), voice=[])
+        print("Sent the song words and test")
+    elif cmd == "recheck":
+        recheck()
     elif cmd == "chatid":
         chatid()
     else:
