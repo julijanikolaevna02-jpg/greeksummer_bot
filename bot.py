@@ -454,6 +454,9 @@ def recheck():
         correct = poll.get("correct_option_id")
         if correct is not None and poll["options"][correct]["voter_count"] == 0:
             wrong.append(poll)
+            chosen = [o["text"] for o in poll["options"] if o["voter_count"]]
+            print("WRONG:", poll["question"].replace("\n", " "), "| chose:", ", ".join(chosen),
+                  "| right:", poll["options"][correct]["text"])
     import time
     for poll in wrong:
         question = poll["question"]
