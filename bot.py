@@ -26,7 +26,7 @@ Settings (environment variables / GitHub secrets):
   TELEGRAM_CHAT_ID     your chat id (run `python bot.py chatid` to find it)
   START_DATE           first lesson date, YYYY-MM-DD (optional, default 2026-11-29)
   STUDENT_NAME         name used in the greeting (optional)
-  QUIZ_START_DATE      first day of the 50-question test, YYYY-MM-DD (optional, default 2026-12-07)
+  QUIZ_START_DATE      first day of the 50-question test, YYYY-MM-DD (optional, default 2026-12-06)
 """
 import datetime as dt
 import html
@@ -298,8 +298,8 @@ def daily_quiz(n, total=50, new=35):
 
 
 def quiz_day():
-    """Day number of the 50-question test, counted from QUIZ_START_DATE (day 1 = 7 December 2026)."""
-    return lesson_number(var="QUIZ_START_DATE", default="2026-12-07")
+    """Day number of the 50-question test, counted from QUIZ_START_DATE (day 1 = 6 December 2026)."""
+    return lesson_number(var="QUIZ_START_DATE", default="2026-12-06")
 
 
 def text_lesson(seed):
