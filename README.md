@@ -13,6 +13,8 @@ Every evening at about 18:00 it also sends a **test of the day: 50 quiz question
 lessons 1-6 (`quiz_words.json`, 792 words): 35 new words and 15 for review, half "what does this Greek
 word mean?" and half "how do you say this in Greek?". The wrong answers come from the same topic, so it is
 not too easy. All 792 words go round in about 23 days, then it starts again in a new order of questions.
+**Wrong answers come back:** every 20 minutes (08:00-23:40 Istanbul) the bot checks your answers and sends
+again, marked 🔁, every quiz you answered wrong, until you answer it right. This works for the morning lesson too.
 To get a test right now: *Actions → Daily Greek lesson → Run workflow*, action `quiz`.
 
 All the words of the morning lesson come from *Ταξίδι στην Ελλάδα 1*, units 1-5. See `VOCABULARY.md` for the full list.
