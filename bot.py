@@ -19,6 +19,7 @@ Usage:
   python bot.py preview [N]     print a lesson in the terminal, sends nothing
   python bot.py quiz [N]        send the daily 50-question test on the lessons 1-6 words
   python bot.py quizpreview [N] print that test in the terminal, sends nothing
+  python bot.py song            send the song words and a test on all of them
   python bot.py recheck         send again every quiz answered wrong since the last check
   python bot.py chatid          show the chat id of whoever wrote to the bot
 
@@ -268,34 +269,55 @@ def quiz_word_question(w, rng, to_greek):
     opts = [w] + wrong
     rng.shuffle(opts)
     idx = opts.index(w)
-    expl = f"{quiz_word_label(w)} = {w['ru']} · урок {w['lesson']}"
+    where = f"урок {w['lesson']}" if w.get("lesson") else w["topic"]
+    expl = f"{quiz_word_label(w)} = {w['ru']} · {where}"
     if to_greek:
         return (f"🇬🇷 Как по-гречески «{w['ru']}»?", [quiz_word_label(x) for x in opts], idx, expl)
     return (f"📚 Что значит «{w['el']}» [{w['pron']}]?", [x["ru"] for x in opts], idx, expl)
 
 
-def daily_quiz(n, total=50, new=35):
-    """Day n: the next `new` words of the list (all 792 words go round in about 23 days),
-    plus random review words from the ones already covered, half Greek→Russian, half Russian→Greek."""
-    order = QUIZ_WORDS[:]
+def song_words():
+    return [w for w in QUIZ_WORDS if w.get("focus")]
+
+
+def daily_quiz(n, total=50, new=20, focus_count=20):
+    """Day n: `focus_count` questions on the words in focus (the song), then the next `new` words of
+    lessons 1-6 in a fixed order (they all go round), plus review words from the ones already covered.
+    Half the questions are Greek→Russian, half Russian→Greek."""
+    rng = random.Random(n * 7919)
+    focus = song_words()
+    focus_picks = rng.sample(focus, min(focus_count, len(focus)))
+    order = [w for w in QUIZ_WORDS if not w.get("focus")]
     random.Random(2026).shuffle(order)  # same fixed order every day
     count = len(order)
+    new = min(new, total - len(focus_picks))
     start = (n * new) % count
     fresh = [order[(start + i) % count] for i in range(new)]
-    rng = random.Random(n * 7919)
     seen = order[:start] if n * new < count else [w for w in order if w not in fresh]
-    review = rng.sample(seen, min(total - new, len(seen)))
-    if len(fresh) + len(review) < total:  # first day: nothing to review yet
-        rest = [w for w in order if w not in fresh]
-        review = rng.sample(rest, total - len(fresh))
-    words = fresh + review
+    if len(seen) < total - new - len(focus_picks):  # first days: not much to review yet
+        seen = [w for w in order if w not in fresh]
+    review = rng.sample(seen, total - new - len(focus_picks))
+    words = focus_picks + fresh + review
     rng.shuffle(words)
     quizzes = [quiz_word_question(w, rng, to_greek=i % 2 == 1) for i, w in enumerate(words)]
     covered = min(count, n * new + new)
+    song = f"{len(focus_picks)} из песни «Ψυχεδέλεια», " if focus_picks else ""
     head = (f"🧠 <b>ТЕСТ ДНЯ: {len(quizzes)} вопросов</b>\n"
-            f"Слова уроков 1–6 · {new} новых и {len(quizzes) - new} на повторение.\n"
-            f"Пройдено слов: {covered} из {count}. Καλή επιτυχία! 🍀")
+            f"{song}{new} новых слов уроков 1–6 и {len(review)} на повторение.\n"
+            f"Пройдено слов уроков 1–6: {covered} из {count}. Καλή επιτυχία! 🍀")
     return [head], quizzes
+
+
+def song_lesson(seed):
+    """All the song words as a list, then a quiz on every one of them."""
+    rng = random.Random(seed)
+    words = song_words()
+    lines = [f"🎵 <b>СЛОВА ИЗ ПЕСНИ «Ψυχεδέλεια»</b>\n"]
+    lines += [f"• <b>{e(w['el'])}</b> [{e(w['pron'])}] — {e(w['ru'])}" for w in words]
+    picks = words[:]
+    rng.shuffle(picks)
+    quizzes = [quiz_word_question(w, rng, to_greek=i % 2 == 1) for i, w in enumerate(picks)]
+    return ["\n".join(lines)], quizzes
 
 
 def quiz_day():
@@ -504,6 +526,9 @@ if __name__ == "__main__":
     elif cmd == "quizpreview":
         for question, opts, idx, expl in daily_quiz(arg if arg is not None else quiz_day())[1]:
             print(question, "|", " / ".join(("✅" if i == idx else "") + o for i, o in enumerate(opts)))
+    elif cmd == "song":
+        send(0, song_lesson(int(dt.datetime.now().timestamp())), voice=[])
+        print("Sent the song words and test")
     elif cmd == "recheck":
         recheck()
     elif cmd == "chatid":

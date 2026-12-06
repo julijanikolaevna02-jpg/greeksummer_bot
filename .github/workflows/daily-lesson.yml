@@ -10,7 +10,7 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: [send, quiz, recheck, text, textaudio, texttest, numbers, chatid]
+        options: [send, quiz, song, recheck, text, textaudio, texttest, numbers, chatid]
         default: send
       lesson:
         description: "Lesson (or test day) number to send (leave empty for today's)"
@@ -39,6 +39,8 @@ jobs:
         run: |
           if [ "$ACTION" = "chatid" ]; then
             python bot.py chatid
+          elif [ "$ACTION" = "song" ]; then
+            python bot.py song
           elif [ "$ACTION" = "recheck" ]; then
             python bot.py recheck
           elif [ "$ACTION" = "quiz" ]; then
