@@ -332,11 +332,22 @@ def api(method, **params):
         {k: (json.dumps(v, ensure_ascii=False) if isinstance(v, (list, dict)) else v) for k, v in params.items()}
     ).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as err:
-        sys.exit(f"Telegram error in {method}: {err.read().decode()}")
+    import time
+    for attempt in range(5):  # a long test sends many messages: retry short network hiccups
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as err:
+            body = err.read().decode()
+            if err.code == 429 and attempt < 4:  # too many messages: wait as Telegram asks
+                time.sleep(json.loads(body).get("parameters", {}).get("retry_after", 5) + 1)
+                continue
+            sys.exit(f"Telegram error in {method}: {body}")
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as err:
+            if attempt == 4:
+                raise
+            print(f"Network problem in {method} ({err}), retrying…")
+            time.sleep(3 * (attempt + 1))
 
 
 # ---------- voice (Greek text-to-speech) ----------
