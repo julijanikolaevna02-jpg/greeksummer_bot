@@ -10,9 +10,10 @@ Every morning at 8:00 (Istanbul time) the bot sends you on Telegram:
 6. **Review quiz:** a word from a few days ago, so old words come back
 
 Every evening at about 18:00 it also sends a **test of the day: 50 quiz questions** on the words of
-lessons 1-6 (`quiz_words.json`, 792 words): 35 new words and 15 for review, half "what does this Greek
+lessons 1-6 (`quiz_words.json`, 792 words) and the song «Ψυχεδέλεια» (46 words, marked `"focus": true`):
+20 song questions, 20 new lesson words and 10 lesson words for review, half "what does this Greek
 word mean?" and half "how do you say this in Greek?". The wrong answers come from the same topic, so it is
-not too easy. All 792 words go round in about 23 days, then it starts again in a new order of questions.
+not too easy. All 792 lesson words go round in about 40 days, then it starts again in a new order of questions.
 **Wrong answers come back:** every 20 minutes (08:00-23:40 Istanbul) the bot checks your answers and sends
 again, marked 🔁, every quiz you answered wrong, until you answer it right. This works for the morning lesson too.
 To get a test right now: *Actions → Daily Greek lesson → Run workflow*, action `quiz`.
