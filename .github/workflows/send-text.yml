@@ -1,0 +1,32 @@
+name: Send a study text
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["texts/**"]
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "Markdown file to send (e.g. texts/lesson6_group1_verbs.md)"
+        required: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet gTTS
+      - name: Send the text
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '459054269' }}
+          FILE: ${{ inputs.file }}
+        run: |
+          if [ -n "$FILE" ]; then files="$FILE"; else
+            files=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'texts/*.md'); fi
+          for f in $files; do python send_markdown.py "$f"; done
